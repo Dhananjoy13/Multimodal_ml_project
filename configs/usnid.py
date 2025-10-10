@@ -23,7 +23,7 @@ class Param():
 
         if args.multimodal_method == 'text':
             hyper_parameters = {
-                'pretrained_bert_model': 'uncased_L-12_H-768_A-12/',
+                'pretrained_bert_model': 'bert-base-uncased/',
                 'num_pretrain_epochs': 100,
                 'num_train_epochs': 100,
                 'pretrain': True,

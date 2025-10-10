@@ -82,11 +82,18 @@ def save_model(model, model_dir):
 
     torch.save(save_model.state_dict(), model_file)
 
-def restore_model(model, model_dir, device):
-    output_model_file = os.path.join(model_dir, 'pytorch_model.bin')
-    m = torch.load(output_model_file, map_location=device)
-    model.load_state_dict(m)
-    return model
+def restore_model(model, output_model_dir, device):
+        import os, torch
+        os.makedirs(output_model_dir, exist_ok=True)
+        output_model_file = os.path.join(output_model_dir, 'pytorch_model.bin')
+        # If we don't have a checkpoint yet, just return the model as-is
+        if not os.path.exists(output_model_file):
+            return model
+        m = torch.load(output_model_file, map_location=device)
+        state_dict = m.get('model_state_dict', m)
+        model.load_state_dict(state_dict, strict=False)
+        return model
+    
 
 def save_results(args, test_results, debug_args = None):
     

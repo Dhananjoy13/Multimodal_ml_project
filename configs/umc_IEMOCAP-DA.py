@@ -22,7 +22,7 @@ class Param():
         """
         if args.multimodal_method == 'umc':
             hyper_parameters = {
-                'pretrained_bert_model': 'uncased_L-12_H-768_A-12',
+                'pretrained_bert_model': 'bert-base-uncased',
                 'pretrain_batch_size': 128,
                 'train_batch_size': 128,
                 'eval_batch_size': 128,

@@ -22,7 +22,7 @@ class Param():
 
         if args.multimodal_method == 'mcn':
             hyper_parameters = {
-                'pretrained_model': 'uncased_L-12_H-768_A-12',
+                'pretrained_model': 'bert-base-uncased',
                 'num_train_epochs': 200,
                 'text_feat_dim': None,
                 'video_feat_dim': None,

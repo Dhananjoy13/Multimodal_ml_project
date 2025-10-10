@@ -1,0 +1,12 @@
+NMI,ARI,ACC,fmi,dataset,method,multimodal_method,text_backbone,log_id,seed,pretrain,freeze_pretrain_bert_parameters,freeze_train_bert_parameters,pretrain_temperature,train_temperature_sup,train_temperature_unsup,lr,delta,thres,topk
+48.07,24.67,43.6,29.46,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-10-09-01-57-43,0,True,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+48.07,24.67,43.6,29.46,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-10-09-02-43-08,0,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+29.79,7.13,22.92,12.86,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_1_2025-10-09-02-49-14,1,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+34.02,8.83,24.72,14.33,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_2_2025-10-09-02-55-26,2,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+31.56,8.39,24.49,13.94,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_3_2025-10-09-03-01-30,3,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+36.91,10.61,26.07,16.24,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_4_2025-10-09-03-07-55,4,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+48.07,24.67,43.6,29.46,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-10-10-12-26-03,0,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+29.79,7.13,22.92,12.86,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_1_2025-10-10-12-32-19,1,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+34.02,8.83,24.72,14.33,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_2_2025-10-10-12-38-31,2,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+31.56,8.39,24.49,13.94,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_3_2025-10-10-12-44-50,3,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5
+36.91,10.61,26.07,16.24,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_4_2025-10-10-12-50-57,4,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5

@@ -22,16 +22,19 @@ class Param():
         """
         if args.multimodal_method == 'umc':
             hyper_parameters = {
-                'pretrained_bert_model': 'uncased_L-12_H-768_A-12',
+                'pretrained_bert_model': 'bert-base-uncased',
                 'pretrain_batch_size': 128,
                 'train_batch_size': 128,
                 'eval_batch_size': 128,
                 'test_batch_size': 128,
                 'num_pretrain_epochs': 100,
                 'num_train_epochs': 100,
-                'pretrain': [True],
+                'pretrain': [False],
                 'aligned_method': 'ctc',
                 'need_aligned': False,
+                'text_feat_dim': 768,
+                'video_feat_dim': 256,   # <-- change to 256 to match your swin_feats.pkl
+                'audio_feat_dim': 768,
                 'freeze_pretrain_bert_parameters': [True],
                 'freeze_train_bert_parameters': [True],
                 'pretrain_temperature': [0.2],

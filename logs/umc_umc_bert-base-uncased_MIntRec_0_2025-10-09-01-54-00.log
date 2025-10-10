@@ -1,0 +1,124 @@
+2025-10-09 01:54:00,864 - ============================== Params ==============================
+2025-10-09 01:54:00,864 - logger_name: umc_umc_bert-base-uncased_MIntRec_0
+2025-10-09 01:54:00,864 - dataset: MIntRec
+2025-10-09 01:54:00,864 - multimodal_method: umc
+2025-10-09 01:54:00,864 - method: umc
+2025-10-09 01:54:00,864 - text_backbone: bert-base-uncased
+2025-10-09 01:54:00,864 - seed: 0
+2025-10-09 01:54:00,864 - num_workers: 16
+2025-10-09 01:54:00,864 - log_id: umc_umc_bert-base-uncased_MIntRec_0_2025-10-09-01-54-00
+2025-10-09 01:54:00,864 - gpu_id: 0
+2025-10-09 01:54:00,864 - data_path: Datasets
+2025-10-09 01:54:00,864 - train: True
+2025-10-09 01:54:00,864 - tune: False
+2025-10-09 01:54:00,864 - save_model: True
+2025-10-09 01:54:00,864 - save_results: True
+2025-10-09 01:54:00,865 - log_path: logs
+2025-10-09 01:54:00,865 - cache_path: cache
+2025-10-09 01:54:00,865 - video_data_path: video_data
+2025-10-09 01:54:00,865 - audio_data_path: audio_data
+2025-10-09 01:54:00,865 - video_feats_path: swin_feats.pkl
+2025-10-09 01:54:00,865 - audio_feats_path: wavlm_feats.pkl
+2025-10-09 01:54:00,865 - results_path: results
+2025-10-09 01:54:00,865 - output_path: outputs/MIntRec
+2025-10-09 01:54:00,865 - model_path: models
+2025-10-09 01:54:00,865 - config_file_name: umc_MIntRec
+2025-10-09 01:54:00,865 - results_file_name: results_umc.csv
+2025-10-09 01:54:00,865 - text_pretrained_model: bert-base-uncased
+2025-10-09 01:54:00,865 - text_seq_len: 30
+2025-10-09 01:54:00,865 - video_seq_len: 230
+2025-10-09 01:54:00,865 - audio_seq_len: 480
+2025-10-09 01:54:00,865 - text_feat_dim: 768
+2025-10-09 01:54:00,865 - video_feat_dim: 256
+2025-10-09 01:54:00,865 - audio_feat_dim: 768
+2025-10-09 01:54:00,865 - num_labels: 20
+2025-10-09 01:54:00,865 - num_train_examples: 1779
+2025-10-09 01:54:00,865 - pretrained_bert_model: bert-base-uncased
+2025-10-09 01:54:00,865 - pretrain_batch_size: 128
+2025-10-09 01:54:00,865 - train_batch_size: 128
+2025-10-09 01:54:00,865 - eval_batch_size: 128
+2025-10-09 01:54:00,865 - test_batch_size: 128
+2025-10-09 01:54:00,865 - num_pretrain_epochs: 100
+2025-10-09 01:54:00,865 - num_train_epochs: 100
+2025-10-09 01:54:00,865 - pretrain: [True]
+2025-10-09 01:54:00,865 - aligned_method: ctc
+2025-10-09 01:54:00,865 - need_aligned: False
+2025-10-09 01:54:00,865 - freeze_pretrain_bert_parameters: [True]
+2025-10-09 01:54:00,865 - freeze_train_bert_parameters: [True]
+2025-10-09 01:54:00,865 - pretrain_temperature: [0.2]
+2025-10-09 01:54:00,865 - train_temperature_sup: [1.4]
+2025-10-09 01:54:00,865 - train_temperature_unsup: [1]
+2025-10-09 01:54:00,865 - activation: tanh
+2025-10-09 01:54:00,865 - lr_pre: 2e-05
+2025-10-09 01:54:00,865 - lr: [0.0003]
+2025-10-09 01:54:00,865 - delta: [0.05]
+2025-10-09 01:54:00,865 - thres: [0.1]
+2025-10-09 01:54:00,865 - topk: [5]
+2025-10-09 01:54:00,865 - weight_decay: 0.01
+2025-10-09 01:54:00,865 - feat_dim: 768
+2025-10-09 01:54:00,865 - hidden_size: 768
+2025-10-09 01:54:00,865 - grad_clip: -1.0
+2025-10-09 01:54:00,865 - warmup_proportion: 0.1
+2025-10-09 01:54:00,865 - hidden_dropout_prob: 0.1
+2025-10-09 01:54:00,865 - weight: 1.0
+2025-10-09 01:54:00,865 - loss_mode: rdrop
+2025-10-09 01:54:00,865 - base_dim: 256
+2025-10-09 01:54:00,865 - nheads: 8
+2025-10-09 01:54:00,865 - attn_dropout: 0.1
+2025-10-09 01:54:00,865 - relu_dropout: 0.1
+2025-10-09 01:54:00,865 - embed_dropout: 0.1
+2025-10-09 01:54:00,865 - res_dropout: 0.0
+2025-10-09 01:54:00,865 - attn_mask: True
+2025-10-09 01:54:00,865 - encoder_layers_1: 1
+2025-10-09 01:54:00,865 - fusion_act: tanh
+2025-10-09 01:54:00,865 - pred_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0
+2025-10-09 01:54:00,865 - model_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0/models
+2025-10-09 01:54:00,865 - ============================== End Params ==============================
+2025-10-09 01:54:01,654 - Freeze all parameters but the last layer for efficiency
+2025-10-09 01:54:01,917 - Pre-training start...
+2025-10-09 01:54:09,630 - ***** Epoch: 1: Eval results *****
+2025-10-09 01:54:09,630 -   train_loss = 5.9449622631073
+2025-10-09 01:54:17,715 - ***** Epoch: 2: Eval results *****
+2025-10-09 01:54:17,715 -   train_loss = 5.934056758880615
+2025-10-09 01:54:26,910 - ***** Epoch: 3: Eval results *****
+2025-10-09 01:54:26,910 -   train_loss = 5.909481797899518
+2025-10-09 01:54:34,768 - ***** Epoch: 4: Eval results *****
+2025-10-09 01:54:34,768 -   train_loss = 5.737254653658185
+2025-10-09 01:54:43,545 - ***** Epoch: 5: Eval results *****
+2025-10-09 01:54:43,545 -   train_loss = 5.0239028590066095
+2025-10-09 01:54:52,000 - ***** Epoch: 6: Eval results *****
+2025-10-09 01:54:52,000 -   train_loss = 4.329296231269836
+2025-10-09 01:54:59,847 - ***** Epoch: 7: Eval results *****
+2025-10-09 01:54:59,847 -   train_loss = 3.8940598453794206
+2025-10-09 01:55:07,843 - ***** Epoch: 8: Eval results *****
+2025-10-09 01:55:07,843 -   train_loss = 3.572898949895586
+2025-10-09 01:55:15,525 - ***** Epoch: 9: Eval results *****
+2025-10-09 01:55:15,525 -   train_loss = 3.3417584896087646
+2025-10-09 01:55:23,820 - ***** Epoch: 10: Eval results *****
+2025-10-09 01:55:23,820 -   train_loss = 3.171565958431789
+2025-10-09 01:55:32,141 - ***** Epoch: 11: Eval results *****
+2025-10-09 01:55:32,141 -   train_loss = 3.05729649748121
+2025-10-09 01:55:40,399 - ***** Epoch: 12: Eval results *****
+2025-10-09 01:55:40,400 -   train_loss = 2.9909317834036693
+2025-10-09 01:55:48,178 - ***** Epoch: 13: Eval results *****
+2025-10-09 01:55:48,178 -   train_loss = 2.952458756310599
+2025-10-09 01:55:55,329 - ***** Epoch: 14: Eval results *****
+2025-10-09 01:55:55,329 -   train_loss = 2.8900425604411533
+2025-10-09 01:56:03,219 - ***** Epoch: 15: Eval results *****
+2025-10-09 01:56:03,220 -   train_loss = 2.852817620549883
+2025-10-09 01:56:12,569 - ***** Epoch: 16: Eval results *****
+2025-10-09 01:56:12,569 -   train_loss = 2.820181369781494
+2025-10-09 01:56:21,111 - ***** Epoch: 17: Eval results *****
+2025-10-09 01:56:21,111 -   train_loss = 2.800137025969369
+2025-10-09 01:56:29,451 - ***** Epoch: 18: Eval results *****
+2025-10-09 01:56:29,451 -   train_loss = 2.777754443032401
+2025-10-09 01:56:37,817 - ***** Epoch: 19: Eval results *****
+2025-10-09 01:56:37,817 -   train_loss = 2.7580320494515553
+2025-10-09 01:56:46,280 - ***** Epoch: 20: Eval results *****
+2025-10-09 01:56:46,280 -   train_loss = 2.725497773715428
+2025-10-09 01:56:54,618 - ***** Epoch: 21: Eval results *****
+2025-10-09 01:56:54,618 -   train_loss = 2.711277059146336
+2025-10-09 01:57:02,789 - ***** Epoch: 22: Eval results *****
+2025-10-09 01:57:02,789 -   train_loss = 2.701566355569022
+2025-10-09 01:57:10,915 - ***** Epoch: 23: Eval results *****
+2025-10-09 01:57:10,915 -   train_loss = 2.6894711426326205

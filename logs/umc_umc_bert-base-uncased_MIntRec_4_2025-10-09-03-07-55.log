@@ -1,0 +1,160 @@
+2025-10-09 03:07:55,792 - ============================== Params ==============================
+2025-10-09 03:07:55,792 - logger_name: umc_umc_bert-base-uncased_MIntRec_4
+2025-10-09 03:07:55,792 - dataset: MIntRec
+2025-10-09 03:07:55,792 - multimodal_method: umc
+2025-10-09 03:07:55,792 - method: umc
+2025-10-09 03:07:55,792 - text_backbone: bert-base-uncased
+2025-10-09 03:07:55,792 - seed: 4
+2025-10-09 03:07:55,792 - num_workers: 16
+2025-10-09 03:07:55,792 - log_id: umc_umc_bert-base-uncased_MIntRec_4_2025-10-09-03-07-55
+2025-10-09 03:07:55,792 - gpu_id: 0
+2025-10-09 03:07:55,792 - data_path: Datasets
+2025-10-09 03:07:55,793 - train: True
+2025-10-09 03:07:55,793 - tune: False
+2025-10-09 03:07:55,793 - save_model: True
+2025-10-09 03:07:55,793 - save_results: True
+2025-10-09 03:07:55,793 - log_path: logs
+2025-10-09 03:07:55,793 - cache_path: cache
+2025-10-09 03:07:55,793 - video_data_path: video_data
+2025-10-09 03:07:55,793 - audio_data_path: audio_data
+2025-10-09 03:07:55,793 - video_feats_path: swin_feats.pkl
+2025-10-09 03:07:55,793 - audio_feats_path: wavlm_feats.pkl
+2025-10-09 03:07:55,793 - results_path: results
+2025-10-09 03:07:55,793 - output_path: outputs/MIntRec
+2025-10-09 03:07:55,793 - model_path: models
+2025-10-09 03:07:55,793 - config_file_name: umc_MIntRec
+2025-10-09 03:07:55,793 - results_file_name: results_umc.csv
+2025-10-09 03:07:55,793 - text_pretrained_model: bert-base-uncased
+2025-10-09 03:07:55,793 - text_seq_len: 30
+2025-10-09 03:07:55,793 - video_seq_len: 230
+2025-10-09 03:07:55,793 - audio_seq_len: 480
+2025-10-09 03:07:55,793 - text_feat_dim: 768
+2025-10-09 03:07:55,793 - video_feat_dim: 256
+2025-10-09 03:07:55,793 - audio_feat_dim: 768
+2025-10-09 03:07:55,793 - num_labels: 20
+2025-10-09 03:07:55,793 - num_train_examples: 1779
+2025-10-09 03:07:55,793 - pretrained_bert_model: bert-base-uncased
+2025-10-09 03:07:55,793 - pretrain_batch_size: 128
+2025-10-09 03:07:55,793 - train_batch_size: 128
+2025-10-09 03:07:55,793 - eval_batch_size: 128
+2025-10-09 03:07:55,793 - test_batch_size: 128
+2025-10-09 03:07:55,793 - num_pretrain_epochs: 100
+2025-10-09 03:07:55,793 - num_train_epochs: 100
+2025-10-09 03:07:55,793 - pretrain: [False]
+2025-10-09 03:07:55,793 - aligned_method: ctc
+2025-10-09 03:07:55,793 - need_aligned: False
+2025-10-09 03:07:55,793 - freeze_pretrain_bert_parameters: [True]
+2025-10-09 03:07:55,793 - freeze_train_bert_parameters: [True]
+2025-10-09 03:07:55,793 - pretrain_temperature: [0.2]
+2025-10-09 03:07:55,793 - train_temperature_sup: [1.4]
+2025-10-09 03:07:55,793 - train_temperature_unsup: [1]
+2025-10-09 03:07:55,793 - activation: tanh
+2025-10-09 03:07:55,793 - lr_pre: 2e-05
+2025-10-09 03:07:55,793 - lr: [0.0003]
+2025-10-09 03:07:55,793 - delta: [0.05]
+2025-10-09 03:07:55,793 - thres: [0.1]
+2025-10-09 03:07:55,793 - topk: [5]
+2025-10-09 03:07:55,793 - weight_decay: 0.01
+2025-10-09 03:07:55,793 - feat_dim: 768
+2025-10-09 03:07:55,793 - hidden_size: 768
+2025-10-09 03:07:55,793 - grad_clip: -1.0
+2025-10-09 03:07:55,793 - warmup_proportion: 0.1
+2025-10-09 03:07:55,793 - hidden_dropout_prob: 0.1
+2025-10-09 03:07:55,793 - weight: 1.0
+2025-10-09 03:07:55,793 - loss_mode: rdrop
+2025-10-09 03:07:55,793 - base_dim: 256
+2025-10-09 03:07:55,793 - nheads: 8
+2025-10-09 03:07:55,793 - attn_dropout: 0.1
+2025-10-09 03:07:55,793 - relu_dropout: 0.1
+2025-10-09 03:07:55,793 - embed_dropout: 0.1
+2025-10-09 03:07:55,793 - res_dropout: 0.0
+2025-10-09 03:07:55,793 - attn_mask: True
+2025-10-09 03:07:55,793 - encoder_layers_1: 1
+2025-10-09 03:07:55,793 - fusion_act: tanh
+2025-10-09 03:07:55,793 - pred_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_4
+2025-10-09 03:07:55,793 - model_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_4/models
+2025-10-09 03:07:55,793 - ============================== End Params ==============================
+2025-10-09 03:07:56,602 - Freeze all parameters but the last layer for efficiency
+2025-10-09 03:07:57,177 - Freeze all parameters but the last layer for efficiency
+2025-10-09 03:07:57,181 - Multimodal Intent Recognition begins...
+2025-10-09 03:07:57,181 - Training begins...
+2025-10-09 03:08:07,418 - Initializing centroids with K-means++...
+2025-10-09 03:08:07,918 - K-means++ used 0.5 s
+2025-10-09 03:08:24,527 - K-means used 0.19 s
+2025-10-09 03:08:24,978 - ***** Epoch: 1 *****
+2025-10-09 03:08:24,978 - Supervised Training Loss: 5.540180
+2025-10-09 03:08:24,979 - Unsupervised Training Loss: 5.732900
+2025-10-09 03:08:45,187 - K-means used 0.07 s
+2025-10-09 03:08:45,571 - ***** Epoch: 2 *****
+2025-10-09 03:08:45,572 - Supervised Training Loss: 4.262420
+2025-10-09 03:08:45,572 - Unsupervised Training Loss: 5.252100
+2025-10-09 03:09:03,994 - K-means used 0.07 s
+2025-10-09 03:09:04,267 - ***** Epoch: 3 *****
+2025-10-09 03:09:04,268 - Supervised Training Loss: 5.286500
+2025-10-09 03:09:04,268 - Unsupervised Training Loss: 5.058160
+2025-10-09 03:09:21,795 - K-means used 0.05 s
+2025-10-09 03:09:22,212 - ***** Epoch: 4 *****
+2025-10-09 03:09:22,212 - Supervised Training Loss: 5.144670
+2025-10-09 03:09:22,212 - Unsupervised Training Loss: 5.100990
+2025-10-09 03:09:39,371 - K-means used 0.04 s
+2025-10-09 03:09:39,816 - ***** Epoch: 5 *****
+2025-10-09 03:09:39,817 - Supervised Training Loss: 4.900120
+2025-10-09 03:09:39,817 - Unsupervised Training Loss: 5.121450
+2025-10-09 03:09:58,953 - K-means used 0.06 s
+2025-10-09 03:09:59,364 - ***** Epoch: 6 *****
+2025-10-09 03:09:59,364 - Supervised Training Loss: 5.305770
+2025-10-09 03:09:59,364 - Unsupervised Training Loss: 4.897170
+2025-10-09 03:10:18,216 - K-means used 0.04 s
+2025-10-09 03:10:18,617 - ***** Epoch: 7 *****
+2025-10-09 03:10:18,617 - Supervised Training Loss: 5.212440
+2025-10-09 03:10:18,618 - Unsupervised Training Loss: 5.023200
+2025-10-09 03:10:38,567 - K-means used 0.04 s
+2025-10-09 03:10:39,067 - ***** Epoch: 8 *****
+2025-10-09 03:10:39,067 - Supervised Training Loss: 5.089670
+2025-10-09 03:10:39,068 - Unsupervised Training Loss: 5.073310
+2025-10-09 03:10:58,951 - K-means used 0.05 s
+2025-10-09 03:10:59,503 - ***** Epoch: 9 *****
+2025-10-09 03:10:59,504 - Supervised Training Loss: 5.313980
+2025-10-09 03:10:59,504 - Unsupervised Training Loss: 5.104940
+2025-10-09 03:11:17,222 - K-means used 0.04 s
+2025-10-09 03:11:17,812 - ***** Epoch: 10 *****
+2025-10-09 03:11:17,812 - Supervised Training Loss: 5.254480
+2025-10-09 03:11:17,813 - Unsupervised Training Loss: 4.949940
+2025-10-09 03:11:38,580 - K-means used 0.04 s
+2025-10-09 03:11:39,205 - ***** Epoch: 11 *****
+2025-10-09 03:11:39,206 - Supervised Training Loss: 5.184560
+2025-10-09 03:11:39,206 - Unsupervised Training Loss: 5.029750
+2025-10-09 03:11:56,775 - K-means used 0.03 s
+2025-10-09 03:11:57,437 - ***** Epoch: 12 *****
+2025-10-09 03:11:57,437 - Supervised Training Loss: 5.319390
+2025-10-09 03:11:57,437 - Unsupervised Training Loss: 5.094500
+2025-10-09 03:12:15,283 - K-means used 0.03 s
+2025-10-09 03:12:16,008 - ***** Epoch: 13 *****
+2025-10-09 03:12:16,008 - Supervised Training Loss: 5.281320
+2025-10-09 03:12:16,009 - Unsupervised Training Loss: 4.818590
+2025-10-09 03:12:34,198 - K-means used 0.01 s
+2025-10-09 03:12:34,927 - ***** Epoch: 14 *****
+2025-10-09 03:12:34,928 - Supervised Training Loss: 5.229680
+2025-10-09 03:12:34,928 - Unsupervised Training Loss: 4.953350
+2025-10-09 03:12:55,130 - K-means used 0.03 s
+2025-10-09 03:12:55,934 - ***** Epoch: 15 *****
+2025-10-09 03:12:55,934 - Supervised Training Loss: 5.087140
+2025-10-09 03:12:55,934 - Unsupervised Training Loss: 5.052000
+2025-10-09 03:13:14,505 - K-means used 0.02 s
+2025-10-09 03:13:15,351 - ***** Epoch: 16 *****
+2025-10-09 03:13:15,351 - Supervised Training Loss: 5.297170
+2025-10-09 03:13:15,351 - Unsupervised Training Loss: 4.513200
+2025-10-09 03:13:37,755 - K-means used 0.02 s
+2025-10-09 03:13:38,617 - ***** Epoch: 17 *****
+2025-10-09 03:13:38,618 - Supervised Training Loss: 5.264120
+2025-10-09 03:13:38,618 - Unsupervised Training Loss: 4.715360
+2025-10-09 03:13:48,788 - Training is finished...
+2025-10-09 03:13:48,788 - Testing begins...
+2025-10-09 03:13:52,499 - ***** Test results *****
+2025-10-09 03:13:52,499 -   ACC = 26.07
+2025-10-09 03:13:52,499 -   ARI = 10.61
+2025-10-09 03:13:52,499 -   NMI = 36.91
+2025-10-09 03:13:52,499 -   fmi = 16.24
+2025-10-09 03:13:52,499 - Testing is finished...
+2025-10-09 03:13:52,499 - Multimodal intent recognition is finished...
+2025-10-09 03:13:52,499 - Results are saved in results/results_umc.csv
