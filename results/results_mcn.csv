@@ -1,0 +1,6 @@
+NMI,ARI,ACC,fmi,dataset,method,multimodal_method,text_backbone,log_id,seed,lr,embd_dim,recon_size,clu_lamb,recon_w,feature_extractor_method,freeze_train_bert_parameters
+18.61,1.91,17.08,9.47,MIntRec,mcn,mcn,bert-base-uncased,mcn_mcn_bert-base-uncased_MIntRec_0_2025-10-12-17-16-28,0,0.0001,256,128,1,50,mean,True
+19.23,2.34,17.98,9.78,MIntRec,mcn,mcn,bert-base-uncased,mcn_mcn_bert-base-uncased_MIntRec_1_2025-10-12-18-39-57,1,0.0001,256,128,1,50,mean,True
+21.52,2.65,17.3,9.88,MIntRec,mcn,mcn,bert-base-uncased,mcn_mcn_bert-base-uncased_MIntRec_2_2025-10-12-20-15-12,2,0.0001,256,128,1,50,mean,True
+19.33,2.09,17.98,9.92,MIntRec,mcn,mcn,bert-base-uncased,mcn_mcn_bert-base-uncased_MIntRec_3_2025-10-12-21-37-20,3,0.0001,256,128,1,50,mean,True
+18.88,2.48,19.1,9.67,MIntRec,mcn,mcn,bert-base-uncased,mcn_mcn_bert-base-uncased_MIntRec_4_2025-10-12-22-59-47,4,0.0001,256,128,1,50,mean,True

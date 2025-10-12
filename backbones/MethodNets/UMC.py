@@ -1,3 +1,4 @@
+import torch
 import torch.nn as nn
 
 class UMCModel(nn.Module):
@@ -18,7 +19,7 @@ class UMCModel(nn.Module):
         )
         
 
-    def forward(self, text, video, audio, mode='train'):
+    def forward(self, text, video, audio, mode='train', **kwargs):
         
         if mode == 'pretrain-mm':
             features = self.backbone(text, video, audio, mode='features')
@@ -30,4 +31,26 @@ class UMCModel(nn.Module):
             mlp_output = self.mlp_head(features)
 
             return features, mlp_output
+        
+        # return unimodal embeddings (text, audio, video)
+        elif mode == 'unimodals':
+            text_u, audio_u, video_u = self.backbone(text, video, audio, mode='unimodals')
+            return text_u, audio_u, video_u
+
+        # weighted fusion given modality weights w = (wT, wA, wV)
+        elif mode == 'weighted-fusion':
+            # expects an extra kwarg 'weights' as a tensor of shape (batch, 3)
+            weights = None
+            if 'weights' in kwargs:
+                weights = kwargs['weights']
+            else:
+                raise ValueError("weighted-fusion mode requires 'weights' kwarg of shape (batch,3)")
+            text_u, audio_u, video_u = self.backbone(text, video, audio, mode='unimodals')
+            # weights: (batch, 3), embeddings: (batch, dim)
+            wT = weights[:, 0].unsqueeze(1)
+            wA = weights[:, 1].unsqueeze(1)
+            wV = weights[:, 2].unsqueeze(1)
+            fused = self.mlp_head(torch.cat((wT * text_u, wA * audio_u, wV * video_u), dim=1))
+            return fused
+                
                 

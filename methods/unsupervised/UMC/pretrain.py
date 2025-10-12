@@ -59,18 +59,57 @@ class PretrainUMCManager:
                 audio_feats = batch['audio_feats'].to(self.device)
                 
                 with torch.set_grad_enabled(True):
+                    if getattr(args, 'adaptive_anchor', False):
+                        # compute unimodal embeddings
+                        text_u, audio_u, video_u = self.model(text_feats, video_feats, audio_feats, mode='unimodals')
+                        # normalize
+                        zT = F.normalize(text_u)
+                        zA = F.normalize(audio_u)
+                        zV = F.normalize(video_u)
 
-                    mlp_output_a = self.model(text_feats, torch.zeros_like(video_feats).to(self.device), audio_feats, mode='pretrain-mm')
-                    mlp_output_b = self.model(text_feats, video_feats, torch.zeros_like(audio_feats).to(self.device), mode='pretrain-mm')
-                    mlp_output_c = self.model(text_feats, video_feats, audio_feats, mode='pretrain-mm')
+                        # compute informativeness scores sT, sA, sV per sample
+                        sT = (F.cosine_similarity(zT, zA, dim=1) + F.cosine_similarity(zT, zV, dim=1))
+                        sA = (F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1))
+                        sV = (F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1))
 
-                    norm_mlp_output_a = F.normalize(mlp_output_a)
-                    norm_mlp_output_b = F.normalize(mlp_output_b)
-                    norm_mlp_output_c = F.normalize(mlp_output_c)
+                        if getattr(args, 'anchor_mode', 'hard') == 'hard':
+                            # hard per-sample argmax
+                            scores = torch.stack((sT, sA, sV), dim=1)  # (batch,3)
+                            argmax = scores.argmax(dim=1)
+                            weights = torch.zeros_like(scores)
+                            weights.scatter_(1, argmax.unsqueeze(1), 1.0)
+                        else:
+                            # soft weights with temperature
+                            tau_w = getattr(args, 'anchor_soft_tau', 0.1)
+                            scores = torch.stack((sT, sA, sV), dim=1) / tau_w
+                            weights = F.softmax(scores, dim=1)
 
-                    contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
-                    loss_contrast_mm = self.contrast_criterion(contrastive_logits, temperature = args.pretrain_temperature, device = self.device)
-                    loss = loss_contrast_mm
+                        # build two views per sample by computing weighted fusion
+                        mlp_output_a = self.model(text_feats, video_feats, audio_feats, mode='weighted-fusion', weights=weights)
+                        mlp_output_b = mlp_output_a  # using same fused representation as both views for now
+                        # full modality view
+                        mlp_output_c = self.model(text_feats, video_feats, audio_feats, mode='pretrain-mm')
+
+                        norm_mlp_output_a = F.normalize(mlp_output_a)
+                        norm_mlp_output_b = F.normalize(mlp_output_b)
+                        norm_mlp_output_c = F.normalize(mlp_output_c)
+
+                        contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
+                        loss_contrast_mm = self.contrast_criterion(contrastive_logits, temperature = args.pretrain_temperature, device = self.device)
+                        loss = loss_contrast_mm
+
+                    else:
+                        mlp_output_a = self.model(text_feats, torch.zeros_like(video_feats).to(self.device), audio_feats, mode='pretrain-mm')
+                        mlp_output_b = self.model(text_feats, video_feats, torch.zeros_like(audio_feats).to(self.device), mode='pretrain-mm')
+                        mlp_output_c = self.model(text_feats, video_feats, audio_feats, mode='pretrain-mm')
+
+                        norm_mlp_output_a = F.normalize(mlp_output_a)
+                        norm_mlp_output_b = F.normalize(mlp_output_b)
+                        norm_mlp_output_c = F.normalize(mlp_output_c)
+
+                        contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
+                        loss_contrast_mm = self.contrast_criterion(contrastive_logits, temperature = args.pretrain_temperature, device = self.device)
+                        loss = loss_contrast_mm
                     
                     self.optimizer.zero_grad()
                     loss.backward()

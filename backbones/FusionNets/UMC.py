@@ -84,3 +84,8 @@ class UMC(nn.Module):
             features = self.fusion_layer(torch.cat((text, audio, video), dim=1))
             return features
         
+        # return unimodal pooled embeddings (before fusion)
+        if mode == 'unimodals':
+            # return in the order (text, audio, video) to be consistent with fusion concatenation
+            return text, audio, video
+        
