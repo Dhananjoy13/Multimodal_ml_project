@@ -1,0 +1,27 @@
+[33m55a5029[m[33m ([m[1;36mHEAD -> [m[1;32madaptive-anchor-exp[m[33m, [m[1;31morigin/adaptive-anchor-exp[m[33m)[m Update code: adoptive anchor
+[33m0d70d70[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Track .bin files with Git LFS
+[33mec2d7fb[m Ignore datasets and outputs
+[33mb444479[m Push all code except Datasets folder
+[33m3aeb91a[m Update README.md
+[33mac82479[m Update README.md
+[33m81f4004[m Update README.md
+[33ma7449cc[m Update README.md
+[33m7271bb6[m Update README.md
+[33mc1ff69e[m Merge pull request #3 from thuiar/lzh
+[33m94e75bf[m 增加Google网盘下载方式
+[33md0e26c8[m Merge pull request #2 from thuiar/lzh
+[33m043caf5[m 更新requirements
+[33m2ac1d73[m 更新requirements
+[33mc1df9ba[m 更新requirements
+[33meacb70c[m 更新环境依赖文件
+[33m56ee945[m 配置文件
+[33m91e262d[m 配置文件中的mmco名称修改
+[33m98f59a3[m Merge pull request #1 from thuiar/lzh
+[33m086ec09[m add quick start example in READMD.md
+[33m6c0efea[m mmco名字修改
+[33m309c25e[m Update README.md
+[33m2dc9da9[m Update README.md
+[33m38266b5[m Update README.md
+[33m8d7c52b[m Update README.md
+[33mc81b791[m Initial version
+[33m8c10129[m Initial commit

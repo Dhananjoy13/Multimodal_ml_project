@@ -45,7 +45,8 @@ class Param():
                 'activation': 'tanh',
                 'lr_pre': 2e-5,
                 'lr': [3e-4],
-                'delta': [0.05],
+                # Smaller delta -> more epochs for smoother clustering schedule
+                'delta': [0.03],
                 'thres': [0.1],
                 'topk': [5],
                 'weight_decay': 0.01,
@@ -69,13 +70,15 @@ class Param():
                 'adaptive_anchor': True,
                 # Use learned weights at test, but make weights more decisive
                 'anchor_test_equal_weights': False,
-                'anchor_tau_w_start': 1.5,
-                'anchor_tau_w_decay': 0.99,
-                'anchor_ema': 0.9,
-                'anchor_floor': 0.08,
+                'anchor_tau_w_start': 1.0,
+                'anchor_tau_w_decay': 1.0,
+                'anchor_ema': 0.8,
+                'anchor_floor': 0.05,
                 # Short warmup and a bit more view noise for diversity
                 'anchor_warmup_epochs': 3,
                 'anchor_view_noise': 0.03,
+                # Explicit test-time tau override
+                'anchor_tau_w_test': 1.0,
                 # Lower flip penalty to avoid over-constraining early
                 'flip_penalty_lambda': 0.01,
                 # Keep dynamic tau off by default unless explicitly enabled

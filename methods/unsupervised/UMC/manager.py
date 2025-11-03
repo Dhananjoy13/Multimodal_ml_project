@@ -568,7 +568,12 @@ class UMCManager:
                                 F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1),
                                 F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1)
                             ), dim=1)
-                            tau = self.tau_w if hasattr(self, 'tau_w') else float(getattr(args, 'anchor_tau_w_start', 2.0))
+                            # allow explicit test-time tau override for stability
+                            tau_override = getattr(args, 'anchor_tau_w_test', None)
+                            if tau_override is not None and float(tau_override) > 0:
+                                tau = float(tau_override)
+                            else:
+                                tau = self.tau_w if hasattr(self, 'tau_w') else float(getattr(args, 'anchor_tau_w_start', 2.0))
                             w_unnorm = torch.exp(s_new / tau)
                             w_unnorm = torch.maximum(w_unnorm, torch.full_like(w_unnorm, float(getattr(args, 'anchor_floor', 0.05))))
                             weights = w_unnorm / (w_unnorm.sum(dim=1, keepdim=True) + 1e-8)

@@ -15,3 +15,4 @@ NMI,ARI,ACC,fmi,dataset,method,multimodal_method,text_backbone,log_id,seed,pretr
 16.52,0.46,15.28,6.8,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-11-03-00-02-26,0,False,True,False,0.2,1.4,1.0,0.0003,0.05,0.1,5
 38.63,14.23,32.13,19.51,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-11-03-02-02-11,0,False,True,False,0.2,1.4,1.0,0.0003,0.05,0.1,5
 25.78,4.22,20.0,10.02,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-11-03-19-22-11,0,False,True,False,0.2,0.3,0.3,0.0003,0.05,0.1,5
+46.43,20.93,40.22,25.85,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-11-03-20-20-32,0,False,True,False,0.2,0.5,0.5,0.0003,0.05,0.1,5
