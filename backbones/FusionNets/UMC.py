@@ -88,4 +88,6 @@ class UMC(nn.Module):
         if mode == 'unimodals':
             # return in the order (text, audio, video) to be consistent with fusion concatenation
             return text, audio, video
+
+        # default: fall through (no extra modes)
         

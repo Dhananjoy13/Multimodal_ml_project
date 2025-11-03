@@ -23,10 +23,11 @@ class Param():
         if args.multimodal_method == 'umc':
             hyper_parameters = {
                 'pretrained_bert_model': 'bert-base-uncased',
-                'pretrain_batch_size': 128,
-                'train_batch_size': 128,
-                'eval_batch_size': 128,
-                'test_batch_size': 128,
+                # Lower batch sizes to reduce GPU memory pressure
+                'pretrain_batch_size': 64,
+                'train_batch_size': 64,
+                'eval_batch_size': 64,
+                'test_batch_size': 64,
                 'num_pretrain_epochs': 100,
                 'num_train_epochs': 100,
                 'pretrain': [False],
@@ -36,10 +37,11 @@ class Param():
                 'video_feat_dim': 256,   # <-- change to 256 to match your swin_feats.pkl
                 'audio_feat_dim': 768,
                 'freeze_pretrain_bert_parameters': [True],
-                'freeze_train_bert_parameters': [True],
+                'freeze_train_bert_parameters': [False],
                 'pretrain_temperature': [0.2],
-                'train_temperature_sup': [1.4],
-                'train_temperature_unsup': [1],
+                # Slightly higher temps to avoid over-sharp collapse
+                'train_temperature_sup': [0.5],
+                'train_temperature_unsup': [0.5],
                 'activation': 'tanh',
                 'lr_pre': 2e-5,
                 'lr': [3e-4],
@@ -63,6 +65,21 @@ class Param():
                 'attn_mask': True,
                 'encoder_layers_1': 1,
                 'fusion_act': 'tanh',
+                # Adaptive anchoring defaults
+                'adaptive_anchor': True,
+                # Use learned weights at test, but make weights more decisive
+                'anchor_test_equal_weights': False,
+                'anchor_tau_w_start': 1.5,
+                'anchor_tau_w_decay': 0.99,
+                'anchor_ema': 0.9,
+                'anchor_floor': 0.08,
+                # Short warmup and a bit more view noise for diversity
+                'anchor_warmup_epochs': 3,
+                'anchor_view_noise': 0.03,
+                # Lower flip penalty to avoid over-constraining early
+                'flip_penalty_lambda': 0.01,
+                # Keep dynamic tau off by default unless explicitly enabled
+                'anchor_dynamic_tau': False,
             }
         else:
             print('Not Supported Multimodal Method')

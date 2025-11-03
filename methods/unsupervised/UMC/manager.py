@@ -5,6 +5,7 @@ import logging
 import os
 import time 
 import copy
+import pandas as pd
 
 from sklearn.cluster import KMeans
 from tqdm import trange, tqdm
@@ -68,6 +69,19 @@ class UMCManager:
         else:
             self.model = restore_model(self.model, args.model_output_path, self.device)   
 
+        # Adaptive anchoring state for training phase
+        self.anchor_use = getattr(args, 'adaptive_anchor', False)
+        if self.anchor_use:
+            self.train_size = len(self.train_dataloader.dataset)
+            self.scores_train = torch.zeros(self.train_size, 3, device=self.device)
+            self.prev_weights_train = torch.full((self.train_size, 3), 1.0/3.0, device=self.device)
+            self.prev_anchor_train = -torch.ones(self.train_size, dtype=torch.long, device=self.device)
+            self.tau_w = float(getattr(args, 'anchor_tau_w_start', 2.0))
+            self.tau_w_decay = float(getattr(args, 'anchor_tau_w_decay', 0.99))
+            self.ema_keep = float(getattr(args, 'anchor_ema', 0.9))
+            self.anchor_floor = float(getattr(args, 'anchor_floor', 0.05))
+            self.flip_penalty_lambda = float(getattr(args, 'flip_penalty_lambda', 0.01))
+            self.anchor_stats_train = {'epoch': [], 'win_T': [], 'win_A': [], 'win_V': [], 'flip_rate': [], 'entropy': [], 'tau_w': []}
     def clustering(self, args, init = 'k-means++', threshold = 0.25):
         
         outputs = self._get_outputs(args, mode = 'train', return_feats = True)
@@ -173,6 +187,11 @@ class UMCManager:
             self.model.train()
             tr_sup_loss = 0
             nb_tr_examples, nb_tr_steps = 0, 0
+            # Adaptive logging accumulators
+            wins_counter = torch.zeros(3, device=self.device) if self.anchor_use else None
+            flips_counter = 0
+            entropy_accum = 0.0
+            seen_samples = 0
             
             
             for batch_sup in tqdm(pseudo_sup_train_dataloader, desc = 'Iteration'):
@@ -182,41 +201,89 @@ class UMCManager:
                 audio_feats = batch_sup['audio_feats'].to(self.device)
 
                 label_ids = batch_sup['label_ids'].to(self.device)
+                sample_idx = batch_sup.get('sample_idx', None)
+                if sample_idx is not None:
+                    sample_idx = sample_idx.to(self.device)
 
                 with torch.set_grad_enabled(True):
-                    if getattr(args, 'adaptive_anchor', False):
+                    if self.anchor_use:
                         # compute unimodal embeddings
                         text_u, audio_u, video_u = self.model(text_feats, video_feats, audio_feats, mode='unimodals')
                         zT = F.normalize(text_u)
                         zA = F.normalize(audio_u)
                         zV = F.normalize(video_u)
 
-                        sT = (F.cosine_similarity(zT, zA, dim=1) + F.cosine_similarity(zT, zV, dim=1))
-                        sA = (F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1))
-                        sV = (F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1))
+                        s_new = torch.stack((
+                            F.cosine_similarity(zT, zA, dim=1) + F.cosine_similarity(zT, zV, dim=1),
+                            F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1),
+                            F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1)
+                        ), dim=1)
 
-                        if getattr(args, 'anchor_mode', 'hard') == 'hard':
-                            scores = torch.stack((sT, sA, sV), dim=1)
-                            argmax = scores.argmax(dim=1)
-                            weights = torch.zeros_like(scores)
-                            weights.scatter_(1, argmax.unsqueeze(1), 1.0)
+                        if sample_idx is not None:
+                            s_prev = self.scores_train.index_select(0, sample_idx).detach()
+                            s_smooth = self.ema_keep * s_prev + (1.0 - self.ema_keep) * s_new
+                            self.scores_train.index_copy_(0, sample_idx, s_smooth.detach())
                         else:
-                            tau_w = getattr(args, 'anchor_soft_tau', 0.1)
-                            scores = torch.stack((sT, sA, sV), dim=1) / tau_w
-                            weights = F.softmax(scores, dim=1)
+                            s_smooth = s_new
 
+                        # Warmup equal weights for first epochs, else compute from detached scores
+                        warmup_epochs = int(getattr(args, 'anchor_warmup_epochs', 2))
+                        if epoch < warmup_epochs:
+                            weights = torch.full((text_feats.size(0), 3), 1.0/3.0, device=self.device)
+                            weights_b = weights
+                        else:
+                            s_bar = s_smooth.detach()
+                            w_unnorm = torch.exp(s_bar / self.tau_w)
+                            w_unnorm = torch.maximum(w_unnorm, torch.full_like(w_unnorm, self.anchor_floor))
+                            weights = w_unnorm / (w_unnorm.sum(dim=1, keepdim=True) + 1e-8)
+                            eps = float(getattr(args, 'anchor_view_noise', 0.01))
+                            if eps > 0:
+                                noise = eps * torch.randn_like(s_bar)
+                                w2 = torch.exp((s_bar + noise) / self.tau_w)
+                                w2 = torch.maximum(w2, torch.full_like(w2, self.anchor_floor))
+                                weights_b = w2 / (w2.sum(dim=1, keepdim=True) + 1e-8)
+                            else:
+                                weights_b = weights
+
+                        flip_penalty = 0.0
+                        if sample_idx is not None:
+                            w_prev = self.prev_weights_train.index_select(0, sample_idx)
+                            flip_penalty = self.flip_penalty_lambda * ((weights - w_prev) ** 2).sum(dim=1).mean()
+                            prev_anchor = self.prev_anchor_train.index_select(0, sample_idx)
+                            cur_anchor = weights.argmax(dim=1)
+                            flips_counter += (prev_anchor != -1).logical_and(prev_anchor != cur_anchor).sum().item()
+                            wins = torch.bincount(cur_anchor, minlength=3).to(self.device)
+                            wins_counter[:3] += wins[:3]
+                            ent = - (weights * (weights.clamp_min(1e-8)).log()).sum(dim=1).mean()
+                            entropy_accum += ent.item() * text_feats.size(0)
+                            seen_samples += text_feats.size(0)
+                            self.prev_weights_train.index_copy_(0, sample_idx, weights.detach())
+                            self.prev_anchor_train.index_copy_(0, sample_idx, cur_anchor.detach())
+
+                        # View A: adaptive weighted fusion
                         _, mlp_output_a = self.model(text_feats, video_feats, audio_feats, mode='weighted-fusion', weights=weights)
-                        _, mlp_output_b = mlp_output_a, mlp_output_a
+                        # View B: modality-dropout (increase diversity vs near-duplicate weighted views)
+                        drop_mode = torch.randint(0, 2, (1,), device=self.device).item()  # 0: drop audio, 1: drop video
+                        if drop_mode == 0:
+                            _, mlp_output_b = self.model(text_feats, video_feats, torch.zeros_like(audio_feats).to(self.device), mode='train-mm')
+                        else:
+                            _, mlp_output_b = self.model(text_feats, torch.zeros_like(video_feats).to(self.device), audio_feats, mode='train-mm')
+                        # View C: full fusion
                         _, mlp_output_c = self.model(text_feats, video_feats, audio_feats, mode='train-mm')
 
                         norm_mlp_output_a = F.normalize(mlp_output_a)
                         norm_mlp_output_b = F.normalize(mlp_output_b)
                         norm_mlp_output_c = F.normalize(mlp_output_c)
 
+                        if getattr(args, 'anchor_dynamic_tau', False):
+                            max_w = weights.max(dim=1).values
+                            tau1 = 0.05 + 0.15 * (1.0 - max_w.mean().item())
+                        else:
+                            tau1 = args.train_temperature_sup
                         contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
-                        loss_sup = self.contrast_criterion(contrastive_logits, labels = label_ids, temperature = args.train_temperature_sup, device = self.device)
+                        loss_sup = self.contrast_criterion(contrastive_logits, labels = label_ids, temperature = tau1, device = self.device)
 
-                        loss = loss_sup
+                        loss = loss_sup + (flip_penalty if isinstance(flip_penalty, torch.Tensor) else 0.0)
 
                     else:
                         _, mlp_output_a = self.model(text_feats, torch.zeros_like(video_feats).to(self.device), audio_feats, mode='train-mm')
@@ -269,37 +336,70 @@ class UMCManager:
                     unsup_audio_feats = batch_unsup['audio_feats'].to(self.device)
 
                     with torch.set_grad_enabled(True):
-                        if getattr(args, 'adaptive_anchor', False):
+                        if self.anchor_use:
+                            # optional sample indices
+                            sample_idx_unsup = batch_unsup.get('sample_idx', None)
+                            if sample_idx_unsup is not None:
+                                sample_idx_unsup = sample_idx_unsup.to(self.device)
                             text_u, audio_u, video_u = self.model(unsup_text_feats, unsup_video_feats, unsup_audio_feats, mode='unimodals')
                             zT = F.normalize(text_u)
                             zA = F.normalize(audio_u)
                             zV = F.normalize(video_u)
 
-                            sT = (F.cosine_similarity(zT, zA, dim=1) + F.cosine_similarity(zT, zV, dim=1))
-                            sA = (F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1))
-                            sV = (F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1))
+                            s_new = torch.stack((
+                                F.cosine_similarity(zT, zA, dim=1) + F.cosine_similarity(zT, zV, dim=1),
+                                F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1),
+                                F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1)
+                            ), dim=1)
 
-                            if getattr(args, 'anchor_mode', 'hard') == 'hard':
-                                scores = torch.stack((sT, sA, sV), dim=1)
-                                argmax = scores.argmax(dim=1)
-                                weights = torch.zeros_like(scores)
-                                weights.scatter_(1, argmax.unsqueeze(1), 1.0)
+                            if sample_idx_unsup is not None:
+                                s_prev = self.scores_train.index_select(0, sample_idx_unsup).detach()
+                                s_smooth = self.ema_keep * s_prev + (1.0 - self.ema_keep) * s_new
+                                self.scores_train.index_copy_(0, sample_idx_unsup, s_smooth.detach())
                             else:
-                                tau_w = getattr(args, 'anchor_soft_tau', 0.1)
-                                scores = torch.stack((sT, sA, sV), dim=1) / tau_w
-                                weights = F.softmax(scores, dim=1)
+                                s_smooth = s_new
 
+                            # Warmup equal weights for first epochs, else compute from detached scores
+                            warmup_epochs = int(getattr(args, 'anchor_warmup_epochs', 2))
+                            if epoch < warmup_epochs:
+                                weights = torch.full((unsup_text_feats.size(0), 3), 1.0/3.0, device=self.device)
+                                weights_b = weights
+                            else:
+                                s_bar = s_smooth.detach()
+                                w_unnorm = torch.exp(s_bar / self.tau_w)
+                                w_unnorm = torch.maximum(w_unnorm, torch.full_like(w_unnorm, self.anchor_floor))
+                                weights = w_unnorm / (w_unnorm.sum(dim=1, keepdim=True) + 1e-8)
+                                eps = float(getattr(args, 'anchor_view_noise', 0.01))
+                                if eps > 0:
+                                    noise = eps * torch.randn_like(s_bar)
+                                    w2 = torch.exp((s_bar + noise) / self.tau_w)
+                                    w2 = torch.maximum(w2, torch.full_like(w2, self.anchor_floor))
+                                    weights_b = w2 / (w2.sum(dim=1, keepdim=True) + 1e-8)
+                                else:
+                                    weights_b = weights
+
+                            # View A: adaptive weighted fusion
                             _, mlp_output_a = self.model(unsup_text_feats, unsup_video_feats, unsup_audio_feats, mode='weighted-fusion', weights=weights)
-                            _, mlp_output_b = mlp_output_a, mlp_output_a
+                            # View B: modality-dropout
+                            drop_mode = torch.randint(0, 2, (1,), device=self.device).item()
+                            if drop_mode == 0:
+                                _, mlp_output_b = self.model(unsup_text_feats, unsup_video_feats, torch.zeros_like(unsup_audio_feats).to(self.device), mode='train-mm')
+                            else:
+                                _, mlp_output_b = self.model(unsup_text_feats, torch.zeros_like(unsup_video_feats).to(self.device), unsup_audio_feats, mode='train-mm')
+                            # View C: full fusion
                             _, mlp_output_c = self.model(unsup_text_feats, unsup_video_feats, unsup_audio_feats, mode='train-mm')
 
                             norm_mlp_output_a = F.normalize(mlp_output_a)
                             norm_mlp_output_b = F.normalize(mlp_output_b)
                             norm_mlp_output_c = F.normalize(mlp_output_c)
 
+                            if getattr(args, 'anchor_dynamic_tau', False):
+                                max_w = weights.max(dim=1).values
+                                tau1 = 0.05 + 0.15 * (1.0 - max_w.mean().item())
+                            else:
+                                tau1 = args.train_temperature_unsup
                             contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
-                            loss_unsup = self.contrast_criterion(contrastive_logits, temperature = args.train_temperature_unsup, device = self.device)
-
+                            loss_unsup = self.contrast_criterion(contrastive_logits, temperature = tau1, device = self.device)
                             loss = loss_unsup
                         else:
                             _, mlp_output_a = self.model(unsup_text_feats, torch.zeros_like(unsup_video_feats).to(self.device), unsup_audio_feats, mode='train-mm')
@@ -332,8 +432,51 @@ class UMCManager:
                 
                 tr_unsup_loss /= nb_tr_steps
 
+            # epoch-level adaptive stats logging and tau_w schedule
+            if self.anchor_use and seen_samples > 0:
+                win_rates = (wins_counter / wins_counter.sum().clamp_min(1.0)).tolist()
+                flip_rate = flips_counter / seen_samples
+                entropy_mean = entropy_accum / seen_samples
+                self.logger.info(f"Anchor stats (train) — epoch {epoch}: win_rates T/A/V = {win_rates}, flip_rate = {flip_rate:.4f}, H = {entropy_mean:.3f}, tau_w = {self.tau_w:.3f}")
+                # store stats
+                self.anchor_stats_train['epoch'].append(epoch)
+                self.anchor_stats_train['win_T'].append(win_rates[0])
+                self.anchor_stats_train['win_A'].append(win_rates[1])
+                self.anchor_stats_train['win_V'].append(win_rates[2])
+                self.anchor_stats_train['flip_rate'].append(flip_rate)
+                self.anchor_stats_train['entropy'].append(entropy_mean)
+                self.anchor_stats_train['tau_w'].append(self.tau_w)
+                self.tau_w *= self.tau_w_decay
+
         if args.save_model:
             save_model(self.model, args.model_output_path)
+        # Save train anchor stats and plot
+        if self.anchor_use and hasattr(self, 'anchor_stats_train') and len(self.anchor_stats_train['epoch']) > 0:
+            out_dir = args.model_output_path
+            os.makedirs(out_dir, exist_ok=True)
+            csv_path = os.path.join(out_dir, 'anchor_stats_train.csv')
+            pd.DataFrame(self.anchor_stats_train).to_csv(csv_path, index=False)
+            try:
+                import matplotlib.pyplot as plt
+                fig, ax = plt.subplots(2, 2, figsize=(10, 7))
+                ax[0,0].plot(self.anchor_stats_train['epoch'], self.anchor_stats_train['win_T'], label='T')
+                ax[0,0].plot(self.anchor_stats_train['epoch'], self.anchor_stats_train['win_A'], label='A')
+                ax[0,0].plot(self.anchor_stats_train['epoch'], self.anchor_stats_train['win_V'], label='V')
+                ax[0,0].set_title('Win rates')
+                ax[0,0].legend()
+                ax[0,1].plot(self.anchor_stats_train['epoch'], self.anchor_stats_train['flip_rate'])
+                ax[0,1].set_title('Flip rate')
+                ax[1,0].plot(self.anchor_stats_train['epoch'], self.anchor_stats_train['entropy'])
+                ax[1,0].set_title('Weight entropy')
+                ax[1,1].plot(self.anchor_stats_train['epoch'], self.anchor_stats_train['tau_w'])
+                ax[1,1].set_title('Tau_w')
+                plt.tight_layout()
+                fig_path = os.path.join(out_dir, 'anchor_stats_train.png')
+                plt.savefig(fig_path)
+                plt.close(fig)
+                self.logger.info(f"Saved train anchor stats to {csv_path} and {fig_path}")
+            except Exception as e:
+                self.logger.info(f"Saved train anchor stats CSV to {csv_path}. Plotting skipped: {e}")
 
     def _test(self, args):
         
@@ -370,47 +513,89 @@ class UMCManager:
 
         self.model.eval()
 
-        total_labels = torch.empty(0,dtype=torch.long).to(self.device)
-        total_preds = torch.empty(0,dtype=torch.long).to(self.device)
-        
+        total_labels = torch.empty(0, dtype=torch.long).to(self.device)
+        total_preds = torch.empty(0, dtype=torch.long).to(self.device)
         total_features = torch.empty((0, args.feat_dim)).to(self.device)
         total_logits = torch.empty((0, self.num_labels)).to(self.device)
-        
+
         for batch in tqdm(dataloader, desc="Get Outputs"):
 
             text_feats = batch['text_feats'].to(self.device)
             video_feats = batch['video_feats'].to(self.device)
             audio_feats = batch['audio_feats'].to(self.device)
             label_ids = batch['label_ids'].to(self.device)
-            
+
             with torch.set_grad_enabled(False):
                 if modality == 'tva':
-                    features, _ = self.model(text_feats, video_feats, audio_feats, mode='train-mm')
+                    if self.anchor_use and mode == 'train':
+                        # compute adaptive fused features for clustering/selection
+                        sample_idx = batch.get('sample_idx', None)
+                        if sample_idx is not None:
+                            sample_idx = sample_idx.to(self.device)
+                        text_u, audio_u, video_u = self.model(text_feats, video_feats, audio_feats, mode='unimodals')
+                        zT = F.normalize(text_u)
+                        zA = F.normalize(audio_u)
+                        zV = F.normalize(video_u)
+                        s_new = torch.stack((
+                            F.cosine_similarity(zT, zA, dim=1) + F.cosine_similarity(zT, zV, dim=1),
+                            F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1),
+                            F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1)
+                        ), dim=1)
+                        if sample_idx is not None:
+                            s_prev = self.scores_train.index_select(0, sample_idx)
+                            s_smooth = self.ema_keep * s_prev + (1.0 - self.ema_keep) * s_new
+                            self.scores_train.index_copy_(0, sample_idx, s_smooth)
+                        else:
+                            s_smooth = s_new
+                        w_unnorm = torch.exp(s_smooth / self.tau_w)
+                        w_unnorm = torch.maximum(w_unnorm, torch.full_like(w_unnorm, self.anchor_floor))
+                        weights = w_unnorm / (w_unnorm.sum(dim=1, keepdim=True) + 1e-8)
+                        features, _ = self.model(text_feats, video_feats, audio_feats, mode='weighted-fusion', weights=weights)
+                    elif self.anchor_use and mode == 'test':
+                        # test-time behavior: use learned adaptive weighting unless explicitly forced to equal weights
+                        if getattr(args, 'anchor_test_equal_weights', False):
+                            batch_size = text_feats.size(0)
+                            weights = torch.full((batch_size, 3), 1.0/3.0, device=self.device)
+                            features, _ = self.model(text_feats, video_feats, audio_feats, mode='weighted-fusion', weights=weights)
+                        else:
+                            # compute instantaneous scores and weights (no EMA) for test
+                            text_u, audio_u, video_u = self.model(text_feats, video_feats, audio_feats, mode='unimodals')
+                            zT = F.normalize(text_u)
+                            zA = F.normalize(audio_u)
+                            zV = F.normalize(video_u)
+                            s_new = torch.stack((
+                                F.cosine_similarity(zT, zA, dim=1) + F.cosine_similarity(zT, zV, dim=1),
+                                F.cosine_similarity(zA, zT, dim=1) + F.cosine_similarity(zA, zV, dim=1),
+                                F.cosine_similarity(zV, zT, dim=1) + F.cosine_similarity(zV, zA, dim=1)
+                            ), dim=1)
+                            tau = self.tau_w if hasattr(self, 'tau_w') else float(getattr(args, 'anchor_tau_w_start', 2.0))
+                            w_unnorm = torch.exp(s_new / tau)
+                            w_unnorm = torch.maximum(w_unnorm, torch.full_like(w_unnorm, float(getattr(args, 'anchor_floor', 0.05))))
+                            weights = w_unnorm / (w_unnorm.sum(dim=1, keepdim=True) + 1e-8)
+                            features, _ = self.model(text_feats, video_feats, audio_feats, mode='weighted-fusion', weights=weights)
+                    else:
+                        features, _ = self.model(text_feats, video_feats, audio_feats, mode='train-mm')
                 elif modality == 't0a':
                     features, _ = self.model(text_feats, torch.zeros_like(video_feats).to(self.device), audio_feats, mode='train-mm')
                 elif modality == 'tv0':
                     features, _ = self.model(text_feats, video_feats, torch.zeros_like(audio_feats).to(self.device), mode='train-mm')
 
-
                 total_labels = torch.cat((total_labels, label_ids))
                 total_features = torch.cat((total_features, features))
-        
+
         feats = total_features.cpu().numpy()
         y_true = total_labels.cpu().numpy()
-        
+
         if return_feats:
             outputs = {
                 'y_true': y_true,
                 'feats': feats
             }
-
         else:
             total_probs = F.softmax(total_logits.detach(), dim=1)
-            total_maxprobs, total_preds = total_probs.max(dim = 1)
+            total_maxprobs, total_preds = total_probs.max(dim=1)
             y_pred = total_preds.cpu().numpy()
-            
             y_logits = total_logits.cpu().numpy()
-            
             outputs = {
                 'y_true': y_true,
                 'y_pred': y_pred,

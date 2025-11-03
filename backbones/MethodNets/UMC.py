@@ -46,11 +46,18 @@ class UMCModel(nn.Module):
             else:
                 raise ValueError("weighted-fusion mode requires 'weights' kwarg of shape (batch,3)")
             text_u, audio_u, video_u = self.backbone(text, video, audio, mode='unimodals')
+            # L2-normalize unimodal embeddings
+            text_u = nn.functional.normalize(text_u, dim=1)
+            audio_u = nn.functional.normalize(audio_u, dim=1)
+            video_u = nn.functional.normalize(video_u, dim=1)
             # weights: (batch, 3), embeddings: (batch, dim)
             wT = weights[:, 0].unsqueeze(1)
             wA = weights[:, 1].unsqueeze(1)
             wV = weights[:, 2].unsqueeze(1)
-            fused = self.mlp_head(torch.cat((wT * text_u, wA * audio_u, wV * video_u), dim=1))
-            return fused
+            # Build fused feature via backbone fusion layer F on concatenated weighted unimodals
+            fused_in = torch.cat((wT * text_u, wA * audio_u, wV * video_u), dim=1)
+            features = self.backbone.fusion_layer(fused_in)
+            mlp_output = self.mlp_head(features)
+            return features, mlp_output
                 
                 

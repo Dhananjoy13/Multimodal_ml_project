@@ -7,14 +7,17 @@ __all__ = ['MMDataset']
 
     
 class MMDataset(Dataset):
-        
-    def __init__(self, label_ids, text_data, video_data, audio_data):
-        
+
+    def __init__(self, label_ids, text_data, video_data, audio_data, indices=None):
+
         self.label_ids = label_ids
         self.text_data = text_data
         self.video_data = video_data
         self.audio_data = audio_data
         self.size = len(self.text_data)
+        if indices is None:
+            indices = list(range(self.size))
+        self.indices = indices
 
     def __len__(self):
         return self.size
@@ -31,5 +34,6 @@ class MMDataset(Dataset):
         } 
         if self.label_ids is not None:
             sample['label_ids'] = torch.tensor(self.label_ids[index])
+        sample['sample_idx'] = torch.tensor(self.indices[index], dtype=torch.long)
 
         return sample
