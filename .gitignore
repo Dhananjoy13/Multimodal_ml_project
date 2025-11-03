@@ -1,1 +1,5 @@
 Datasets/
+logs/
+outputs/
+*.pyc
+__pycache__/
