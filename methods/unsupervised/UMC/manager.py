@@ -149,6 +149,21 @@ class UMCManager:
     def _train(self, args): 
         
         self.model.to(self.device)
+        # Diagnostics: count total and trainable parameters
+        total_params = sum(p.numel() for p in self.model.parameters())
+        trainable_params = sum(p.numel() for p in self.model.parameters() if p.requires_grad)
+        self.logger.info(f"Parameter diagnostics: trainable={trainable_params} / total={total_params} ({trainable_params/total_params:.2%})")
+        # List first few frozen BERT params (if any) for quick verification
+        frozen_examples = []
+        for name, p in self.model.named_parameters():
+            if not p.requires_grad and 'bert' in name:
+                frozen_examples.append(name)
+                if len(frozen_examples) >= 5:
+                    break
+        if frozen_examples:
+            self.logger.info("Sample frozen BERT params: " + "; ".join(frozen_examples))
+        else:
+            self.logger.info("No frozen BERT parameters detected (good for full fine-tuning).")
         
         for epoch in trange(int(args.num_train_epochs), desc='Epoch'):
 
@@ -175,7 +190,9 @@ class UMCManager:
             nb_tr_examples, nb_tr_steps = 0, 0
             
             
-            for batch_sup in tqdm(pseudo_sup_train_dataloader, desc = 'Iteration'):
+            epoch_grad_norm_sum = 0.0
+            epoch_grad_norm_steps = 0
+            for batch_sup in tqdm(pseudo_sup_train_dataloader, desc='Iteration'):
 
                 text_feats = batch_sup['text_feats'].to(self.device)
                 video_feats = batch_sup['video_feats'].to(self.device)
@@ -184,26 +201,80 @@ class UMCManager:
                 label_ids = batch_sup['label_ids'].to(self.device)
 
                 with torch.set_grad_enabled(True):
+                    # Obtain unimodal embeddings from the backbone.  The UMC
+                    # backbone now supports returning each modality's features
+                    # directly.  These features are used to construct the
+                    # centroid anchor and to compute projection outputs.
+                    text_emb, audio_emb, video_emb = self.model.backbone(
+                        text_feats,
+                        video_feats,
+                        audio_feats,
+                        mode='return_mods',
+                    )
 
-                    _, mlp_output_a = self.model(text_feats, torch.zeros_like(video_feats).to(self.device), audio_feats, mode='train-mm')
-                    _, mlp_output_b = self.model(text_feats, video_feats, torch.zeros_like(audio_feats).to(self.device), mode='train-mm')
-                    _, mlp_output_c = self.model(text_feats, video_feats, audio_feats, mode='train-mm')
+                    # Compute the centroid anchor as the mean of all three
+                    # modality embeddings.  This anchor aggregates the
+                    # information across modalities and serves as a unified
+                    # representation for the sample.
+                    anchor_emb = (text_emb + audio_emb + video_emb) / 3.0
 
-                    norm_mlp_output_a = F.normalize(mlp_output_a)
-                    norm_mlp_output_b = F.normalize(mlp_output_b)
-                    norm_mlp_output_c = F.normalize(mlp_output_c)
+                    # Apply the shared MLP head to each modality and the
+                    # anchor.  This yields projection vectors used for the
+                    # supervised contrastive loss.  The same head is reused
+                    # across all views.
+                    mlp_text = self.model.mlp_head(text_emb)
+                    mlp_audio = self.model.mlp_head(audio_emb)
+                    mlp_video = self.model.mlp_head(video_emb)
+                    mlp_anchor = self.model.mlp_head(anchor_emb)
 
-                    contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
-                    loss_sup = self.contrast_criterion(contrastive_logits, labels = label_ids, temperature = args.train_temperature_sup, device = self.device)
+                    # Normalize each projection to unit norm along the hidden
+                    # dimension.  This ensures that the dot products used by
+                    # the contrastive loss correspond to cosine similarities.
+                    norm_text = F.normalize(mlp_text, dim=-1)
+                    norm_audio = F.normalize(mlp_audio, dim=-1)
+                    norm_video = F.normalize(mlp_video, dim=-1)
+                    norm_anchor = F.normalize(mlp_anchor, dim=-1)
+
+                    # Stack the normalized projections into a tensor of shape
+                    # [batch_size, 4, hidden_dim].  Views correspond to
+                    # (text, audio, video, anchor).  The supervised contrastive
+                    # loss will treat all views from the same sample as
+                    # positives and use provided labels to define
+                    # cross-sample positives.
+                    contrastive_logits = torch.stack(
+                        (norm_text, norm_audio, norm_video, norm_anchor),
+                        dim=1,
+                    )
+
+                    # Compute the supervised contrastive loss with provided
+                    # pseudo-labels.  Temperature controls the sharpness of
+                    # similarity distributions.
+                    loss_sup = self.contrast_criterion(
+                        contrastive_logits,
+                        labels=label_ids,
+                        temperature=args.train_temperature_sup,
+                        device=self.device,
+                    )
 
                     loss = loss_sup
 
                     self.optimizer.zero_grad()
                     loss.backward()
 
+                    # Gradient norm (global) for diagnostics without clipping side-effects
+                    grad_norm = 0.0
+                    for param in self.model.parameters():
+                        if param.requires_grad and param.grad is not None:
+                            grad_norm += param.grad.data.norm(2).item() ** 2
+                    grad_norm = grad_norm ** 0.5
+                    epoch_grad_norm_sum += grad_norm
+                    epoch_grad_norm_steps += 1
 
                     if args.grad_clip != -1.0:
-                        torch.nn.utils.clip_grad_value_([param for param in self.model.parameters() if param.requires_grad], args.grad_clip)
+                        torch.nn.utils.clip_grad_value_(
+                            [param for param in self.model.parameters() if param.requires_grad],
+                            args.grad_clip,
+                        )
 
                     tr_sup_loss += loss.item()
                     nb_tr_steps += 1
@@ -228,33 +299,67 @@ class UMCManager:
                 tr_unsup_loss = 0
                 nb_tr_examples, nb_tr_steps = 0, 0
                 
-                for batch_unsup in tqdm(pseudo_unsup_train_dataloader, desc = 'Iteration'):
+                for batch_unsup in tqdm(pseudo_unsup_train_dataloader, desc='Iteration'):
 
                     unsup_text_feats = batch_unsup['text_feats'].to(self.device)
                     unsup_video_feats = batch_unsup['video_feats'].to(self.device)
                     unsup_audio_feats = batch_unsup['audio_feats'].to(self.device)
 
                     with torch.set_grad_enabled(True):
-    
-                        _, mlp_output_a = self.model(unsup_text_feats, torch.zeros_like(unsup_video_feats).to(self.device), unsup_audio_feats, mode='train-mm')
-                        _, mlp_output_b = self.model(unsup_text_feats, unsup_video_feats, torch.zeros_like(unsup_audio_feats).to(self.device), mode='train-mm')
-                        _, mlp_output_c = self.model(unsup_text_feats, unsup_video_feats, unsup_audio_feats, mode='train-mm')
 
-                        norm_mlp_output_a = F.normalize(mlp_output_a)
-                        norm_mlp_output_b = F.normalize(mlp_output_b)
-                        norm_mlp_output_c = F.normalize(mlp_output_c)
+                        # Unsupervised contrastive learning on low-quality samples
+                        # uses the same centroid-based view construction as
+                        # pretraining and supervised training.  Without labels,
+                        # SupConLoss will treat all views from the same
+                        # sample as positives and all other samples as negatives.
+                        text_emb, audio_emb, video_emb = self.model.backbone(
+                            unsup_text_feats,
+                            unsup_video_feats,
+                            unsup_audio_feats,
+                            mode='return_mods',
+                        )
 
-                        contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
-                        loss_unsup = self.contrast_criterion(contrastive_logits, temperature = args.train_temperature_unsup, device = self.device)
-                    
+                        anchor_emb = (text_emb + audio_emb + video_emb) / 3.0
+
+                        mlp_text = self.model.mlp_head(text_emb)
+                        mlp_audio = self.model.mlp_head(audio_emb)
+                        mlp_video = self.model.mlp_head(video_emb)
+                        mlp_anchor = self.model.mlp_head(anchor_emb)
+
+                        norm_text = F.normalize(mlp_text, dim=-1)
+                        norm_audio = F.normalize(mlp_audio, dim=-1)
+                        norm_video = F.normalize(mlp_video, dim=-1)
+                        norm_anchor = F.normalize(mlp_anchor, dim=-1)
+
+                        contrastive_logits = torch.stack(
+                            (norm_text, norm_audio, norm_video, norm_anchor),
+                            dim=1,
+                        )
+
+                        loss_unsup = self.contrast_criterion(
+                            contrastive_logits,
+                            temperature=args.train_temperature_unsup,
+                            device=self.device,
+                        )
+
                         loss = loss_unsup
 
                         self.optimizer.zero_grad()
                         loss.backward()
-
+                        # Track grad norm during unsupervised phase as well
+                        grad_norm = 0.0
+                        for param in self.model.parameters():
+                            if param.requires_grad and param.grad is not None:
+                                grad_norm += param.grad.data.norm(2).item() ** 2
+                        grad_norm = grad_norm ** 0.5
+                        epoch_grad_norm_sum += grad_norm
+                        epoch_grad_norm_steps += 1
 
                         if args.grad_clip != -1.0:
-                            torch.nn.utils.clip_grad_value_([param for param in self.model.parameters() if param.requires_grad], args.grad_clip)
+                            torch.nn.utils.clip_grad_value_(
+                                [param for param in self.model.parameters() if param.requires_grad],
+                                args.grad_clip,
+                            )
 
                         tr_unsup_loss += loss.item()
                         nb_tr_steps += 1
@@ -265,6 +370,19 @@ class UMCManager:
                         torch.cuda.empty_cache()
                 
                 tr_unsup_loss /= nb_tr_steps
+            else:
+                tr_unsup_loss = float('nan')
+
+            # Average gradient norm for the epoch
+            avg_grad_norm = epoch_grad_norm_sum / max(epoch_grad_norm_steps, 1)
+
+            current_lr = self.scheduler.get_last_lr()[0] if hasattr(self.scheduler, 'get_last_lr') else args.lr
+            self.logger.info(f"Epoch {epoch} summary: LR={current_lr:.6g} SupLoss={tr_sup_loss:.5f} UnsupLoss={tr_unsup_loss if not np.isnan(tr_unsup_loss) else 'NA'} AvgGradNorm={avg_grad_norm:.4f}")
+
+            # Detect parameters that never received gradients (possible dead layers)
+            no_grad_params = [name for name, p in self.model.named_parameters() if p.requires_grad and p.grad is None]
+            if no_grad_params:
+                self.logger.warning(f"Epoch {epoch}: {len(no_grad_params)} trainable parameters without gradients. Example: {no_grad_params[:5]}")
 
         if args.save_model:
             save_model(self.model, args.model_output_path)
@@ -316,15 +434,34 @@ class UMCManager:
             video_feats = batch['video_feats'].to(self.device)
             audio_feats = batch['audio_feats'].to(self.device)
             label_ids = batch['label_ids'].to(self.device)
-            
-            with torch.set_grad_enabled(False):
-                if modality == 'tva':
-                    features, _ = self.model(text_feats, video_feats, audio_feats, mode='train-mm')
-                elif modality == 't0a':
-                    features, _ = self.model(text_feats, torch.zeros_like(video_feats).to(self.device), audio_feats, mode='train-mm')
-                elif modality == 'tv0':
-                    features, _ = self.model(text_feats, video_feats, torch.zeros_like(audio_feats).to(self.device), mode='train-mm')
 
+            with torch.set_grad_enabled(False):
+                # Compute per-modality embeddings and centroid anchor. Prefer
+                # returning unimodal features; if unavailable, fallback to
+                # fused features to avoid None returns.
+                res = self.model.backbone(
+                    text_feats,
+                    video_feats,
+                    audio_feats,
+                    mode='return_mods',
+                )
+
+                if isinstance(res, (tuple, list)) and len(res) == 3:
+                    text_emb, audio_emb, video_emb = res
+                    features = (text_emb + audio_emb + video_emb) / 3.0
+                elif torch.is_tensor(res):
+                    features = res
+                else:
+                    # Final fallback: explicitly request fused features
+                    fused = self.model.backbone(
+                        text_feats,
+                        video_feats,
+                        audio_feats,
+                        mode='features',
+                    )
+                    if not torch.is_tensor(fused):
+                        raise RuntimeError(f"Backbone returned unexpected type: {type(res)} and fallback: {type(fused)}")
+                    features = fused
 
                 total_labels = torch.cat((total_labels, label_ids))
                 total_features = torch.cat((total_features, features))

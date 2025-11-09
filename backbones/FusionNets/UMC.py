@@ -62,25 +62,41 @@ class UMC(nn.Module):
                                   embed_dropout=self.embed_dropout,
                                   attn_mask=self.attn_mask)  
            
-    def forward(self, text_feats, video_feats, audio_feats, mode = None): 
+    def forward(self, text_feats, video_feats, audio_feats, mode=None):
 
         video = video_feats.float()
         audio = audio_feats.float()
-        text = self.text_embedding(text_feats) 
+        text = self.text_embedding(text_feats)
 
+        # Project each modality into the shared base dimension
         video = self.video_layer(video)
+        # The transformer encoders expect sequence first: [seq_len, batch, dim]
         video = video.permute(1, 0, 2)
         video = self.v_encoder(video)[-1]
-        
+
         audio = self.audio_layer(audio)
         audio = audio.permute(1, 0, 2)
-        audio = self.a_encoder(audio)[-1] 
-        
-        text = text[:, 0]
-        text = self.text_layer(text)        
-        
-        if mode == 'features':
+        audio = self.a_encoder(audio)[-1]
 
-            features = self.fusion_layer(torch.cat((text, audio, video), dim=1))
-            return features
+        # Use the [CLS] token representation for text
+        text = text[:, 0]
+        text = self.text_layer(text)
+
+        # Pre-compute fused features
+        fused_features = self.fusion_layer(torch.cat((text, audio, video), dim=1))
+
+        # When explicitly requested, return unimodal features only. These are the
+        # modality-specific embeddings used to construct a centroid anchor outside
+        # of the backbone.  This mode bypasses any fusion layer.
+        if mode in ('mods', 'return_mods'):
+            # Return text, audio and video features (each of shape [batch, base_dim]).
+            # We return in the order (text, audio, video).
+            return text, audio, video
+
+        if mode == 'features':
+            # Return only the fused representation
+            return fused_features
+
+        # Default: return fused features for compatibility
+        return fused_features
         

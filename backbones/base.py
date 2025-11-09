@@ -39,6 +39,13 @@ class MIA(nn.Module):
         method_method = methods_map[args.method]
         fusion_backbone = fusion_method(args)
         self.method_model = method_method(args, fusion_backbone)
+        # Expose commonly used submodules for convenience so callers can use
+        # model.backbone and model.mlp_head directly (many training managers
+        # reference these on the top-level model).
+        if hasattr(self.method_model, 'backbone'):
+            self.backbone = self.method_model.backbone
+        if hasattr(self.method_model, 'mlp_head'):
+            self.mlp_head = self.method_model.mlp_head
         
     def forward(self, text_feats, video_data, audio_data, *args, **kwargs):
 

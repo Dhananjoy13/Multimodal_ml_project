@@ -142,11 +142,27 @@ def run(args, data, logger, ind_args = None):
     for k,v in args.items():
         if isinstance(v, list):
             debug_args[k] = v
-        
-    for result in itertools.product(*debug_args.values()):
+    # Variation checks for dynamic list arguments
+    if debug_args:
+        lengths = {k: len(v) for k, v in debug_args.items()}
+        empty_keys = [k for k,l in lengths.items() if l == 0]
+        if empty_keys:
+            raise ValueError(f"Empty value list for dynamic arguments: {empty_keys}. Provide at least one value.")
+        total_combos = 1
+        for l in lengths.values():
+            total_combos *= l
+        if all(l == 1 for l in lengths.values()):
+            logger.warning("All dynamic list arguments have length 1. No variation will occur; running a single configuration.")
+        logger.info(f"Dynamic sweep arguments detected: {', '.join(f'{k}={lengths[k]}' for k in lengths)} (total combinations: {total_combos}).")
+    else:
+        logger.info("No dynamic list arguments detected; proceeding with single run.")
+
+    # Execute Cartesian product of dynamic arguments
+    for combo_index, result in enumerate(itertools.product(*debug_args.values()) if debug_args else [()]):
         for i, key in enumerate(debug_args.keys()):
-            args[key] = result[i]         
-        
+            args[key] = result[i]
+        if debug_args:
+            logger.info(f"Running combination {combo_index+1}/{total_combos}: " + ", ".join(f"{k}={args[k]}" for k in debug_args.keys()))
         work(args, data, logger, debug_args)
 
 if __name__ == '__main__':
