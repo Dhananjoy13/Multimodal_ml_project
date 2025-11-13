@@ -1,0 +1,2 @@
+NMI,ARI,ACC,fmi,dataset,method,multimodal_method,text_backbone,log_id,seed,pretrain,freeze_pretrain_bert_parameters,freeze_train_bert_parameters,pretrain_temperature,train_temperature_sup,train_temperature_unsup,lr,delta,thres,topk
+16.23,0.45,15.06,7.59,MIntRec,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MIntRec_0_2025-11-13-09-27-09,0,False,True,True,0.2,1.4,1,0.0003,0.05,0.1,5

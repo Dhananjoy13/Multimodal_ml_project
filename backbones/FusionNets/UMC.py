@@ -6,6 +6,32 @@ from ..SubNets.transformers_encoder.transformer import TransformerEncoder
 from .sampler import ConvexSampler
 from torch import nn
 from ..SubNets.AlignNets import AlignSubNet
+class GatedFusion(nn.Module):
+    """Soft fusion module with learned gating for three modalities."""
+    def __init__(self, input_dim: int, hidden_dim: int, activation: str = 'relu', dropout: float = 0.1):
+        super(GatedFusion, self).__init__()
+        self.fc1 = nn.Linear(input_dim, hidden_dim)
+        if str(activation).lower() == 'gelu':
+            self.act = nn.GELU()
+        elif str(activation).lower() == 'tanh':
+            self.act = nn.Tanh()
+        else:
+            self.act = nn.ReLU()
+        self.dropout = nn.Dropout(dropout)
+        self.fc2 = nn.Linear(hidden_dim, 3)
+
+    def forward(self, text_feat, audio_feat, video_feat):
+        combined = torch.cat((text_feat, audio_feat, video_feat), dim=1)
+        x = self.act(self.fc1(combined))
+        x = self.dropout(x)
+        gating_logits = self.fc2(x)
+        gating_weights = F.softmax(gating_logits, dim=1)
+        fused_feat = (
+            gating_weights[:, 0:1] * text_feat
+            + gating_weights[:, 1:2] * audio_feat
+            + gating_weights[:, 2:3] * video_feat
+        )
+        return fused_feat
 
 activation_map = {'relu': nn.ReLU(), 'tanh': nn.Tanh()}
 __all__ = ['umc']
@@ -46,10 +72,14 @@ class UMC(nn.Module):
             nn.Linear(base_dim, base_dim),
         )
 
-        self.fusion_layer = nn.Sequential(
-            nn.GELU(),
-            nn.Dropout(args.hidden_dropout_prob),
-            nn.Linear(3 * base_dim, base_dim),
+        # Replace simple linear fusion with a gated fusion layer that learns
+        # per-modality soft weights. This improves robustness when modalities
+        # have varying quality.
+        self.fusion_layer = GatedFusion(
+            input_dim=3 * base_dim,
+            hidden_dim=base_dim,
+            activation=getattr(args, 'fusion_act', 'relu'),
+            dropout=args.hidden_dropout_prob,
         )
 
     def get_transformer_encoder(self, embed_dim, layers):
@@ -77,10 +107,19 @@ class UMC(nn.Module):
         audio = self.a_encoder(audio)[-1] 
         
         text = text[:, 0]
-        text = self.text_layer(text)        
-        
-        if mode == 'features':
+        text = self.text_layer(text)
 
-            features = self.fusion_layer(torch.cat((text, audio, video), dim=1))
-            return features
+        # Compute fused representation via gated fusion
+        fused_features = self.fusion_layer(text, audio, video)
+
+        # Return unimodal embeddings when explicitly requested
+        if mode in ('mods', 'return_mods'):
+            return text, audio, video
+
+        # Return only the fused features when requested
+        if mode == 'features':
+            return fused_features
+
+        # Default: return fused features
+        return fused_features
         
