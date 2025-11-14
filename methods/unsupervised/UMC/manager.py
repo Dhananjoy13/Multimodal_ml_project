@@ -72,14 +72,19 @@ class UMCManager:
         
         outputs = self._get_outputs(args, mode = 'train', return_feats = True)
         feats = outputs['feats']
+        # L2-normalize features to make KMeans operate on cosine-like geometry
+        eps = 1e-12
+        norms = np.linalg.norm(feats, axis=1, keepdims=True) + eps
+        feats_kmeans = feats / norms
         y_true = outputs['y_true']
         
         if init == 'k-means++':
-            
+
             self.logger.info('Initializing centroids with K-means++...')
             start = time.time()
-            km = KMeans(n_clusters = self.num_labels, n_jobs = -1, random_state=args.seed, init = 'k-means++').fit(feats) 
-            
+            # Explicitly set n_init for reproducibility across sklearn versions
+            km = KMeans(n_clusters=self.num_labels, random_state=args.seed, init='k-means++', n_init=50).fit(feats_kmeans)
+
             km_centroids, assign_labels = km.cluster_centers_, km.labels_
             end = time.time()
             self.logger.info('K-means++ used %s s', round(end - start, 2))   
@@ -87,7 +92,8 @@ class UMCManager:
         elif init == 'centers':
             
             start = time.time()
-            km = KMeans(n_clusters = self.num_labels, n_jobs = -1, random_state=args.seed, init = self.centroids).fit(feats)
+            # Explicitly set n_init for reproducibility across sklearn versions
+            km = KMeans(n_clusters=self.num_labels, random_state=args.seed, init=self.centroids, n_init=1).fit(feats_kmeans)
             km_centroids, assign_labels = km.cluster_centers_, km.labels_ 
             end = time.time()
             self.logger.info('K-means used %s s', round(end - start, 2))
@@ -97,7 +103,7 @@ class UMCManager:
         select_ids = []
 
         for cluster_id in range(self.num_labels):
-            cluster_samples = feats[assign_labels == cluster_id]
+            cluster_samples = feats_kmeans[assign_labels == cluster_id]
             pos = list(np.where(assign_labels == cluster_id)[0])
             
             cutoff = max(int(len(cluster_samples) * threshold), 1)
@@ -125,7 +131,7 @@ class UMCManager:
                     tmp_select_indices = sorted_indices[-cutoff:]
                     tmp_select_pos = [pos[i] for i in tmp_select_indices] 
                     
-                    tmp_feats = feats[tmp_select_pos]
+                    tmp_feats = feats_kmeans[tmp_select_pos]
                     tmp_assign_labels = assign_labels[tmp_select_pos]
 
                     tree = KDTree(tmp_feats)
@@ -275,10 +281,14 @@ class UMCManager:
 
         outputs = self._get_outputs(args, mode = 'test', return_feats = True)
         feats = outputs['feats']
+        # L2-normalize test features before KMeans for stability
+        eps = 1e-12
+        norms = np.linalg.norm(feats, axis=1, keepdims=True) + eps
+        feats_kmeans = feats / norms
         y_true = outputs['y_true']
 
-        km = KMeans(n_clusters = self.num_labels, n_jobs = -1, random_state=args.seed, \
-                    init = 'k-means++').fit(feats) 
+        # Use a fixed n_init to stabilize clustering quality across sklearn versions
+        km = KMeans(n_clusters=self.num_labels, random_state=args.seed, init='k-means++', n_init=50).fit(feats_kmeans)
        
         y_pred = km.labels_
         
