@@ -63,6 +63,11 @@ class Param():
                 'attn_mask': True,
                 'encoder_layers_1': 1,
                 'fusion_act': 'tanh',
+                # UMAP hyperparameters for clustering dimensionality reduction
+                'umap_n_neighbors': 30,
+                'umap_min_dist': 0.1,
+                'umap_n_components': 16,
+                'umap_metric': 'euclidean',
             }
         else:
             print('Not Supported Multimodal Method')

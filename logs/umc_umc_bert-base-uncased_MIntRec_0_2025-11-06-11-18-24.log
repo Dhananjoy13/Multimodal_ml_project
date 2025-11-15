@@ -1,0 +1,259 @@
+2025-11-06 11:18:24,736 - ============================== Params ==============================
+2025-11-06 11:18:24,736 - logger_name: umc_umc_bert-base-uncased_MIntRec_0
+2025-11-06 11:18:24,736 - dataset: MIntRec
+2025-11-06 11:18:24,737 - multimodal_method: umc
+2025-11-06 11:18:24,737 - method: umc
+2025-11-06 11:18:24,737 - text_backbone: bert-base-uncased
+2025-11-06 11:18:24,737 - seed: 0
+2025-11-06 11:18:24,737 - num_workers: 16
+2025-11-06 11:18:24,737 - log_id: umc_umc_bert-base-uncased_MIntRec_0_2025-11-06-11-18-24
+2025-11-06 11:18:24,737 - gpu_id: 0
+2025-11-06 11:18:24,737 - data_path: Datasets
+2025-11-06 11:18:24,737 - train: True
+2025-11-06 11:18:24,737 - tune: False
+2025-11-06 11:18:24,737 - save_model: True
+2025-11-06 11:18:24,737 - save_results: True
+2025-11-06 11:18:24,737 - log_path: logs
+2025-11-06 11:18:24,737 - cache_path: cache
+2025-11-06 11:18:24,737 - video_data_path: video_data
+2025-11-06 11:18:24,737 - audio_data_path: audio_data
+2025-11-06 11:18:24,737 - video_feats_path: swin_feats.pkl
+2025-11-06 11:18:24,737 - audio_feats_path: wavlm_feats.pkl
+2025-11-06 11:18:24,737 - results_path: results
+2025-11-06 11:18:24,737 - output_path: outputs/MIntRec
+2025-11-06 11:18:24,737 - model_path: models
+2025-11-06 11:18:24,737 - config_file_name: umc_MIntRec
+2025-11-06 11:18:24,737 - results_file_name: results_umc.csv
+2025-11-06 11:18:24,737 - text_pretrained_model: bert-base-uncased
+2025-11-06 11:18:24,737 - text_seq_len: 30
+2025-11-06 11:18:24,737 - video_seq_len: 230
+2025-11-06 11:18:24,737 - audio_seq_len: 480
+2025-11-06 11:18:24,737 - text_feat_dim: 768
+2025-11-06 11:18:24,737 - video_feat_dim: 256
+2025-11-06 11:18:24,737 - audio_feat_dim: 768
+2025-11-06 11:18:24,737 - num_labels: 20
+2025-11-06 11:18:24,737 - num_train_examples: 1779
+2025-11-06 11:18:24,737 - pretrained_bert_model: bert-base-uncased
+2025-11-06 11:18:24,737 - pretrain_batch_size: 64
+2025-11-06 11:18:24,737 - train_batch_size: 64
+2025-11-06 11:18:24,737 - eval_batch_size: 64
+2025-11-06 11:18:24,737 - test_batch_size: 64
+2025-11-06 11:18:24,737 - num_pretrain_epochs: 100
+2025-11-06 11:18:24,737 - num_train_epochs: 100
+2025-11-06 11:18:24,737 - pretrain: [False]
+2025-11-06 11:18:24,737 - aligned_method: ctc
+2025-11-06 11:18:24,737 - need_aligned: False
+2025-11-06 11:18:24,737 - freeze_pretrain_bert_parameters: [True]
+2025-11-06 11:18:24,737 - freeze_train_bert_parameters: [False]
+2025-11-06 11:18:24,737 - pretrain_temperature: [0.2]
+2025-11-06 11:18:24,737 - train_temperature_sup: [0.5]
+2025-11-06 11:18:24,737 - train_temperature_unsup: [0.5]
+2025-11-06 11:18:24,737 - activation: tanh
+2025-11-06 11:18:24,737 - lr_pre: 2e-05
+2025-11-06 11:18:24,737 - lr: [0.0003]
+2025-11-06 11:18:24,737 - delta: [0.03]
+2025-11-06 11:18:24,737 - thres: [0.1]
+2025-11-06 11:18:24,737 - topk: [5]
+2025-11-06 11:18:24,737 - weight_decay: 0.01
+2025-11-06 11:18:24,737 - feat_dim: 768
+2025-11-06 11:18:24,737 - hidden_size: 768
+2025-11-06 11:18:24,737 - grad_clip: -1.0
+2025-11-06 11:18:24,737 - warmup_proportion: 0.1
+2025-11-06 11:18:24,737 - hidden_dropout_prob: 0.1
+2025-11-06 11:18:24,737 - weight: 1.0
+2025-11-06 11:18:24,737 - loss_mode: rdrop
+2025-11-06 11:18:24,737 - base_dim: 256
+2025-11-06 11:18:24,737 - nheads: 8
+2025-11-06 11:18:24,737 - attn_dropout: 0.1
+2025-11-06 11:18:24,737 - relu_dropout: 0.1
+2025-11-06 11:18:24,737 - embed_dropout: 0.1
+2025-11-06 11:18:24,738 - res_dropout: 0.0
+2025-11-06 11:18:24,738 - attn_mask: True
+2025-11-06 11:18:24,738 - encoder_layers_1: 1
+2025-11-06 11:18:24,738 - fusion_act: tanh
+2025-11-06 11:18:24,738 - adaptive_anchor: True
+2025-11-06 11:18:24,738 - anchor_test_equal_weights: False
+2025-11-06 11:18:24,738 - anchor_tau_w_start: 0.5
+2025-11-06 11:18:24,738 - anchor_tau_w_decay: 0.98
+2025-11-06 11:18:24,738 - anchor_tau_w_min: 0.2
+2025-11-06 11:18:24,738 - anchor_ema: 0.7
+2025-11-06 11:18:24,738 - anchor_eval_weighted: True
+2025-11-06 11:18:24,738 - anchor_tau_eval: 0.2
+2025-11-06 11:18:24,738 - anchor_floor: 0.05
+2025-11-06 11:18:24,738 - anchor_warmup_epochs: 3
+2025-11-06 11:18:24,738 - anchor_view_noise: 0.03
+2025-11-06 11:18:24,738 - anchor_tau_w_test: 1.0
+2025-11-06 11:18:24,738 - flip_penalty_lambda: 0.01
+2025-11-06 11:18:24,738 - anchor_dynamic_tau: False
+2025-11-06 11:18:24,738 - pred_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0
+2025-11-06 11:18:24,738 - model_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0/models
+2025-11-06 11:18:24,738 - ============================== End Params ==============================
+2025-11-06 11:18:25,539 - Freeze all parameters but the last layer for efficiency (pretrain)
+2025-11-06 11:18:26,529 - >>> USING ADAPTIVE ANCHOR <<<
+2025-11-06 11:18:26,538 - [ANCHOR INIT] tau_w=0.5 decay=0.98 min=0.2 ema=0.7 floor=0.05 order=TAV
+2025-11-06 11:18:26,539 - Multimodal Intent Recognition begins...
+2025-11-06 11:18:26,540 - Training begins...
+2025-11-06 11:18:35,257 - Initializing centroids with K-means++...
+2025-11-06 11:18:36,106 - K-means++ used 0.85 s
+2025-11-06 11:18:36,735 - [DEBUG SUP] epoch 0, first batch avg weights = [0.3333333432674408, 0.3333333432674408, 0.3333333432674408]
+2025-11-06 11:18:38,451 - [DEBUG UNSUP] epoch 0, first unsup batch avg weights = [0.3333333432674408, 0.3333333432674408, 0.3333333432674408]
+2025-11-06 11:18:48,517 - Anchor stats (train) — epoch 0: win_rates T/A/V = [1.0, 0.0, 0.0], flip_rate = 0.0000, H = 1.099, tau_w = 0.500
+2025-11-06 11:18:57,606 - K-means used 0.06 s
+2025-11-06 11:18:57,911 - ***** Epoch: 1 *****
+2025-11-06 11:18:57,912 - Supervised Training Loss: 4.774760
+2025-11-06 11:18:57,912 - Unsupervised Training Loss: 4.732170
+2025-11-06 11:18:58,313 - [DEBUG SUP] epoch 1, first batch avg weights = [0.3333333432674408, 0.3333333432674408, 0.3333333432674408]
+2025-11-06 11:18:59,716 - [DEBUG UNSUP] epoch 1, first unsup batch avg weights = [0.3333333432674408, 0.3333333432674408, 0.3333333432674408]
+2025-11-06 11:19:13,134 - Anchor stats (train) — epoch 1: win_rates T/A/V = [1.0, 0.0, 0.0], flip_rate = 0.0000, H = 1.099, tau_w = 0.490
+2025-11-06 11:19:22,431 - K-means used 0.03 s
+2025-11-06 11:19:22,712 - ***** Epoch: 2 *****
+2025-11-06 11:19:22,712 - Supervised Training Loss: 4.018760
+2025-11-06 11:19:22,712 - Unsupervised Training Loss: 3.863730
+2025-11-06 11:19:24,239 - [DEBUG SUP] epoch 2, first batch avg weights = [0.3333333432674408, 0.3333333432674408, 0.3333333432674408]
+2025-11-06 11:19:26,428 - [DEBUG UNSUP] epoch 2, first unsup batch avg weights = [0.3333333432674408, 0.3333333432674408, 0.3333333432674408]
+2025-11-06 11:19:36,746 - Anchor stats (train) — epoch 2: win_rates T/A/V = [1.0, 0.0, 0.0], flip_rate = 0.0000, H = 1.099, tau_w = 0.480
+2025-11-06 11:19:44,970 - K-means used 0.05 s
+2025-11-06 11:19:45,176 - ***** Epoch: 3 *****
+2025-11-06 11:19:45,176 - Supervised Training Loss: 3.654100
+2025-11-06 11:19:45,176 - Unsupervised Training Loss: 3.764910
+2025-11-06 11:19:56,759 - Anchor stats (train) — epoch 3: win_rates T/A/V = [0.6960486173629761, 0.15805470943450928, 0.14589665830135345], flip_rate = 0.3040, H = 1.098, tau_w = 0.471
+2025-11-06 11:20:03,908 - K-means used 0.02 s
+2025-11-06 11:20:04,127 - ***** Epoch: 4 *****
+2025-11-06 11:20:04,128 - Supervised Training Loss: 3.495870
+2025-11-06 11:20:04,128 - Unsupervised Training Loss: 3.724450
+2025-11-06 11:20:16,236 - Anchor stats (train) — epoch 4: win_rates T/A/V = [0.7315789461135864, 0.1473684161901474, 0.12105263024568558], flip_rate = 0.0605, H = 1.097, tau_w = 0.461
+2025-11-06 11:20:24,363 - K-means used 0.02 s
+2025-11-06 11:20:24,665 - ***** Epoch: 5 *****
+2025-11-06 11:20:24,666 - Supervised Training Loss: 3.734890
+2025-11-06 11:20:24,666 - Unsupervised Training Loss: 3.698740
+2025-11-06 11:20:38,547 - Anchor stats (train) — epoch 5: win_rates T/A/V = [0.7231121063232422, 0.1327231079339981, 0.14416475594043732], flip_rate = 0.0275, H = 1.097, tau_w = 0.452
+2025-11-06 11:20:47,519 - K-means used 0.04 s
+2025-11-06 11:20:47,873 - ***** Epoch: 6 *****
+2025-11-06 11:20:47,873 - Supervised Training Loss: 3.686870
+2025-11-06 11:20:47,873 - Unsupervised Training Loss: 3.684260
+2025-11-06 11:21:04,392 - Anchor stats (train) — epoch 6: win_rates T/A/V = [0.7151639461517334, 0.14139343798160553, 0.14344261586666107], flip_rate = 0.0102, H = 1.097, tau_w = 0.443
+2025-11-06 11:21:12,346 - K-means used 0.03 s
+2025-11-06 11:21:12,678 - ***** Epoch: 7 *****
+2025-11-06 11:21:12,678 - Supervised Training Loss: 3.660760
+2025-11-06 11:21:12,678 - Unsupervised Training Loss: 3.603040
+2025-11-06 11:21:29,145 - Anchor stats (train) — epoch 7: win_rates T/A/V = [0.7053406834602356, 0.13075506687164307, 0.16390423476696014], flip_rate = 0.0239, H = 1.097, tau_w = 0.434
+2025-11-06 11:21:36,613 - K-means used 0.03 s
+2025-11-06 11:21:36,953 - ***** Epoch: 8 *****
+2025-11-06 11:21:36,953 - Supervised Training Loss: 3.616050
+2025-11-06 11:21:36,953 - Unsupervised Training Loss: 3.610210
+2025-11-06 11:21:48,317 - Anchor stats (train) — epoch 8: win_rates T/A/V = [0.6924369931221008, 0.13445378839969635, 0.1731092482805252], flip_rate = 0.0286, H = 1.097, tau_w = 0.425
+2025-11-06 11:21:57,343 - K-means used 0.03 s
+2025-11-06 11:21:57,726 - ***** Epoch: 9 *****
+2025-11-06 11:21:57,726 - Supervised Training Loss: 3.568150
+2025-11-06 11:21:57,726 - Unsupervised Training Loss: 3.628580
+2025-11-06 11:22:11,071 - Anchor stats (train) — epoch 9: win_rates T/A/V = [0.6738461256027222, 0.15076923370361328, 0.17538461089134216], flip_rate = 0.0277, H = 1.096, tau_w = 0.417
+2025-11-06 11:22:19,718 - K-means used 0.03 s
+2025-11-06 11:22:20,079 - ***** Epoch: 10 *****
+2025-11-06 11:22:20,079 - Supervised Training Loss: 3.523230
+2025-11-06 11:22:20,079 - Unsupervised Training Loss: 3.625640
+2025-11-06 11:22:31,232 - Anchor stats (train) — epoch 10: win_rates T/A/V = [0.6557610034942627, 0.15362730622291565, 0.19061166048049927], flip_rate = 0.0213, H = 1.096, tau_w = 0.409
+2025-11-06 11:22:40,216 - K-means used 0.01 s
+2025-11-06 11:22:40,598 - ***** Epoch: 11 *****
+2025-11-06 11:22:40,598 - Supervised Training Loss: 3.657660
+2025-11-06 11:22:40,599 - Unsupervised Training Loss: 3.636050
+2025-11-06 11:22:52,081 - Anchor stats (train) — epoch 11: win_rates T/A/V = [0.6605019569396973, 0.154557466506958, 0.18494056165218353], flip_rate = 0.0132, H = 1.096, tau_w = 0.400
+2025-11-06 11:23:01,190 - K-means used 0.03 s
+2025-11-06 11:23:01,608 - ***** Epoch: 12 *****
+2025-11-06 11:23:01,608 - Supervised Training Loss: 3.617600
+2025-11-06 11:23:01,608 - Unsupervised Training Loss: 3.641770
+2025-11-06 11:23:17,013 - Anchor stats (train) — epoch 12: win_rates T/A/V = [0.6571782231330872, 0.14851485192775726, 0.19430692493915558], flip_rate = 0.0124, H = 1.096, tau_w = 0.392
+2025-11-06 11:23:27,533 - K-means used 0.01 s
+2025-11-06 11:23:27,952 - ***** Epoch: 13 *****
+2025-11-06 11:23:27,952 - Supervised Training Loss: 3.608420
+2025-11-06 11:23:27,952 - Unsupervised Training Loss: 3.548850
+2025-11-06 11:23:41,463 - Anchor stats (train) — epoch 13: win_rates T/A/V = [0.6499999761581421, 0.15930232405662537, 0.19069766998291016], flip_rate = 0.0174, H = 1.096, tau_w = 0.385
+2025-11-06 11:23:50,516 - K-means used 0.03 s
+2025-11-06 11:23:50,949 - ***** Epoch: 14 *****
+2025-11-06 11:23:50,950 - Supervised Training Loss: 3.580670
+2025-11-06 11:23:50,950 - Unsupervised Training Loss: 3.587520
+2025-11-06 11:24:02,969 - Anchor stats (train) — epoch 14: win_rates T/A/V = [0.6423118710517883, 0.1592148244380951, 0.19847328960895538], flip_rate = 0.0131, H = 1.096, tau_w = 0.377
+2025-11-06 11:24:12,060 - K-means used 0.02 s
+2025-11-06 11:24:12,351 - ***** Epoch: 15 *****
+2025-11-06 11:24:12,351 - Supervised Training Loss: 3.560360
+2025-11-06 11:24:12,351 - Unsupervised Training Loss: 3.583220
+2025-11-06 11:24:24,493 - Anchor stats (train) — epoch 15: win_rates T/A/V = [0.6394628286361694, 0.16219007968902588, 0.19834710657596588], flip_rate = 0.0103, H = 1.096, tau_w = 0.369
+2025-11-06 11:24:33,213 - K-means used 0.03 s
+2025-11-06 11:24:33,599 - ***** Epoch: 16 *****
+2025-11-06 11:24:33,599 - Supervised Training Loss: 3.518150
+2025-11-06 11:24:33,599 - Unsupervised Training Loss: 3.614470
+2025-11-06 11:24:46,035 - Anchor stats (train) — epoch 16: win_rates T/A/V = [0.6353861093521118, 0.1691104620695114, 0.19550342857837677], flip_rate = 0.0186, H = 1.096, tau_w = 0.362
+2025-11-06 11:24:53,834 - K-means used 0.03 s
+2025-11-06 11:24:54,173 - ***** Epoch: 17 *****
+2025-11-06 11:24:54,173 - Supervised Training Loss: 3.616930
+2025-11-06 11:24:54,173 - Unsupervised Training Loss: 3.613990
+2025-11-06 11:25:06,458 - Anchor stats (train) — epoch 17: win_rates T/A/V = [0.6368715167045593, 0.1666666716337204, 0.19646182656288147], flip_rate = 0.0251, H = 1.096, tau_w = 0.355
+2025-11-06 11:25:16,933 - K-means used 0.03 s
+2025-11-06 11:25:17,273 - ***** Epoch: 18 *****
+2025-11-06 11:25:17,273 - Supervised Training Loss: 3.601010
+2025-11-06 11:25:17,273 - Unsupervised Training Loss: 3.376260
+2025-11-06 11:25:32,369 - Anchor stats (train) — epoch 18: win_rates T/A/V = [0.6223404407501221, 0.16932624578475952, 0.2083333283662796], flip_rate = 0.0293, H = 1.096, tau_w = 0.348
+2025-11-06 11:25:41,006 - K-means used 0.02 s
+2025-11-06 11:25:41,541 - ***** Epoch: 19 *****
+2025-11-06 11:25:41,541 - Supervised Training Loss: 3.590230
+2025-11-06 11:25:41,541 - Unsupervised Training Loss: 3.484630
+2025-11-06 11:25:52,723 - Anchor stats (train) — epoch 19: win_rates T/A/V = [0.6252114772796631, 0.163282573223114, 0.2115059196949005], flip_rate = 0.0245, H = 1.096, tau_w = 0.341
+2025-11-06 11:26:01,565 - K-means used 0.02 s
+2025-11-06 11:26:02,163 - ***** Epoch: 20 *****
+2025-11-06 11:26:02,163 - Supervised Training Loss: 3.575230
+2025-11-06 11:26:02,163 - Unsupervised Training Loss: 3.526540
+2025-11-06 11:26:13,710 - Anchor stats (train) — epoch 20: win_rates T/A/V = [0.6208569407463074, 0.15521423518657684, 0.22392885386943817], flip_rate = 0.0372, H = 1.096, tau_w = 0.334
+2025-11-06 11:26:22,674 - K-means used 0.02 s
+2025-11-06 11:26:23,357 - ***** Epoch: 21 *****
+2025-11-06 11:26:23,357 - Supervised Training Loss: 3.562220
+2025-11-06 11:26:23,357 - Unsupervised Training Loss: 3.541490
+2025-11-06 11:26:36,129 - Anchor stats (train) — epoch 21: win_rates T/A/V = [0.6206361651420593, 0.14197051525115967, 0.2373933345079422], flip_rate = 0.0403, H = 1.096, tau_w = 0.327
+2025-11-06 11:26:45,316 - K-means used 0.02 s
+2025-11-06 11:26:45,967 - ***** Epoch: 22 *****
+2025-11-06 11:26:45,968 - Supervised Training Loss: 3.512510
+2025-11-06 11:26:45,968 - Unsupervised Training Loss: 3.579120
+2025-11-06 11:26:57,807 - Anchor stats (train) — epoch 22: win_rates T/A/V = [0.619225025177002, 0.141579732298851, 0.23919522762298584], flip_rate = 0.0276, H = 1.096, tau_w = 0.321
+2025-11-06 11:27:05,082 - K-means used 0.03 s
+2025-11-06 11:27:05,742 - ***** Epoch: 23 *****
+2025-11-06 11:27:05,742 - Supervised Training Loss: 3.614220
+2025-11-06 11:27:05,742 - Unsupervised Training Loss: 3.592870
+2025-11-06 11:27:20,795 - Anchor stats (train) — epoch 23: win_rates T/A/V = [0.6143369078636169, 0.13763441145420074, 0.2480286806821823], flip_rate = 0.0208, H = 1.096, tau_w = 0.314
+2025-11-06 11:27:28,573 - K-means used 0.02 s
+2025-11-06 11:27:29,043 - ***** Epoch: 24 *****
+2025-11-06 11:27:29,043 - Supervised Training Loss: 3.598610
+2025-11-06 11:27:29,043 - Unsupervised Training Loss: 3.619250
+2025-11-06 11:27:41,488 - Anchor stats (train) — epoch 24: win_rates T/A/V = [0.6194751262664795, 0.140193372964859, 0.2403314858675003], flip_rate = 0.0193, H = 1.096, tau_w = 0.308
+2025-11-06 11:27:50,591 - K-means used 0.02 s
+2025-11-06 11:27:51,351 - ***** Epoch: 25 *****
+2025-11-06 11:27:51,351 - Supervised Training Loss: 3.585380
+2025-11-06 11:27:51,351 - Unsupervised Training Loss: 3.340370
+2025-11-06 11:28:03,076 - Anchor stats (train) — epoch 25: win_rates T/A/V = [0.6278295516967773, 0.1304926723241806, 0.24167776107788086], flip_rate = 0.0246, H = 1.096, tau_w = 0.302
+2025-11-06 11:28:11,612 - K-means used 0.03 s
+2025-11-06 11:28:12,371 - ***** Epoch: 26 *****
+2025-11-06 11:28:12,371 - Supervised Training Loss: 3.582700
+2025-11-06 11:28:12,371 - Unsupervised Training Loss: 3.421590
+2025-11-06 11:28:23,947 - Anchor stats (train) — epoch 26: win_rates T/A/V = [0.6326268315315247, 0.13037893176078796, 0.23699422180652618], flip_rate = 0.0225, H = 1.096, tau_w = 0.296
+2025-11-06 11:28:33,241 - K-means used 0.01 s
+2025-11-06 11:28:34,084 - ***** Epoch: 27 *****
+2025-11-06 11:28:34,084 - Supervised Training Loss: 3.569670
+2025-11-06 11:28:34,084 - Unsupervised Training Loss: 3.456130
+2025-11-06 11:28:45,330 - Anchor stats (train) — epoch 27: win_rates T/A/V = [0.6339341402053833, 0.12616531550884247, 0.23990055918693542], flip_rate = 0.0205, H = 1.096, tau_w = 0.290
+2025-11-06 11:28:54,150 - K-means used 0.02 s
+2025-11-06 11:28:55,021 - ***** Epoch: 28 *****
+2025-11-06 11:28:55,021 - Supervised Training Loss: 3.548690
+2025-11-06 11:28:55,021 - Unsupervised Training Loss: 3.510380
+2025-11-06 11:29:10,058 - Anchor stats (train) — epoch 28: win_rates T/A/V = [0.631990373134613, 0.12627780437469482, 0.24173180758953094], flip_rate = 0.0229, H = 1.096, tau_w = 0.284
+2025-11-06 11:29:17,425 - K-means used 0.02 s
+2025-11-06 11:29:18,348 - ***** Epoch: 29 *****
+2025-11-06 11:29:18,348 - Supervised Training Loss: 3.622630
+2025-11-06 11:29:18,348 - Unsupervised Training Loss: 3.548810
+2025-11-06 11:29:35,009 - Anchor stats (train) — epoch 29: win_rates T/A/V = [0.6314868927001953, 0.1282798796892166, 0.24023324251174927], flip_rate = 0.0181, H = 1.096, tau_w = 0.278
+2025-11-06 11:29:35,997 - Training is finished...
+2025-11-06 11:29:35,997 - Testing begins...
+2025-11-06 11:29:40,199 - ***** Test results *****
+2025-11-06 11:29:40,200 -   ACC = 38.43
+2025-11-06 11:29:40,200 -   ARI = 18.54
+2025-11-06 11:29:40,200 -   NMI = 43.73
+2025-11-06 11:29:40,200 -   fmi = 23.57
+2025-11-06 11:29:40,200 - Testing is finished...
+2025-11-06 11:29:40,200 - Multimodal intent recognition is finished...
+2025-11-06 11:29:40,200 - Results are saved in results/results_umc.csv

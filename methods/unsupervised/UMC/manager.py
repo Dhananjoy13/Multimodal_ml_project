@@ -3,18 +3,18 @@ import torch.nn.functional as F
 import numpy as np
 import logging
 import os
-import time 
+import time
 import copy
 
 from sklearn.cluster import KMeans
+from sklearn.metrics import pairwise_distances
+import umap
 from tqdm import trange, tqdm
 from losses import loss_map
 from utils.functions import save_model, restore_model, set_torch_seed
 from transformers import BertTokenizer
 
 from backbones.base import freeze_bert_parameters
-from sklearn.neighbors import NearestNeighbors, KDTree
-from utils.neighbor_dataset import NeighborsDataset
 from torch.utils.data import DataLoader
 
 from utils.metrics import clustering_score
@@ -68,81 +68,73 @@ class UMCManager:
         else:
             self.model = restore_model(self.model, args.model_output_path, self.device)   
 
-    def clustering(self, args, init = 'k-means++', threshold = 0.25):
-        
-        outputs = self._get_outputs(args, mode = 'train', return_feats = True)
+    def clustering(self, args, init='k-means++', threshold=0.25):
+        """UMAP -> KMeans++ clustering with confidence-based HQ/LQ split.
+
+        Returns:
+            assign_labels (np.ndarray): Cluster assignments.
+            select_ids (list): Indices of high-confidence (HQ) samples.
+            feats (np.ndarray): Original (pre-UMAP) feature representations.
+        """
+        outputs = self._get_outputs(args, mode='train', return_feats=True)
         feats = outputs['feats']
-        y_true = outputs['y_true']
-        
-        if init == 'k-means++':
-            
-            self.logger.info('Initializing centroids with K-means++...')
-            start = time.time()
-            km = KMeans(n_clusters = self.num_labels, n_jobs = -1, random_state=args.seed, init = 'k-means++').fit(feats) 
-            
-            km_centroids, assign_labels = km.cluster_centers_, km.labels_
-            end = time.time()
-            self.logger.info('K-means++ used %s s', round(end - start, 2))   
-            
-        elif init == 'centers':
-            
-            start = time.time()
-            km = KMeans(n_clusters = self.num_labels, n_jobs = -1, random_state=args.seed, init = self.centroids).fit(feats)
-            km_centroids, assign_labels = km.cluster_centers_, km.labels_ 
-            end = time.time()
-            self.logger.info('K-means used %s s', round(end - start, 2))
+        _ = outputs['y_true']  # y_true retained if needed for evaluation
 
-        self.centroids = km_centroids
+        self.logger.info('Running UMAP → KMeans++ clustering...')
 
-        select_ids = []
+        # Step 1: UMAP projection (dimensionality reduction for clustering stability)
+        reducer = umap.UMAP(
+            n_neighbors=getattr(args, 'umap_n_neighbors', 30),
+            min_dist=getattr(args, 'umap_min_dist', 0.1),
+            n_components=getattr(args, 'umap_n_components', 16),
+            metric=getattr(args, 'umap_metric', 'euclidean'),
+            random_state=args.seed
+        )
+        Y = reducer.fit_transform(feats)  # Shape (N, d_reduced)
 
-        for cluster_id in range(self.num_labels):
-            cluster_samples = feats[assign_labels == cluster_id]
-            pos = list(np.where(assign_labels == cluster_id)[0])
-            
-            cutoff = max(int(len(cluster_samples) * threshold), 1)
-            k_candidate_proportions = np.arange(0.1, 0.32, 0.02).tolist()
+        # Step 2: KMeans++ clustering on reduced features
+        if init == 'k-means++' or self.centroids is None:
+            kmeans = KMeans(n_clusters=self.num_labels, init='k-means++', random_state=args.seed)
+        else:
+            # Reuse previous centroids to refine clusters
+            kmeans = KMeans(n_clusters=self.num_labels, init=self.centroids, random_state=args.seed)
 
-            if cutoff == 1:
-                select_ids.extend(pos)
+        assign_labels = kmeans.fit_predict(Y)
+        centroids = kmeans.cluster_centers_
+        self.centroids = centroids
 
+        # Step 3: Confidence via RBF similarity to assigned centroid
+        dists = pairwise_distances(Y, centroids, metric='euclidean')  # (N, K)
+        sigma = np.median(dists) + 1e-8  # Global bandwidth (robust to outliers)
+        soft_scores = np.exp(-dists ** 2 / (2 * sigma ** 2))  # (N, K)
+        soft_probs = soft_scores / (np.sum(soft_scores, axis=1, keepdims=True) + 1e-12)
+        confidences = soft_probs[np.arange(len(assign_labels)), assign_labels]
+        self.confidences = confidences  # Store for downstream weighting
+
+        # Step 4: HQ/LQ split by confidence threshold
+        select_ids = np.where(confidences >= threshold)[0].tolist()
+
+        # Fallback: if no sample selected (e.g., threshold too high), ensure at least
+        # one representative per cluster (highest confidence in each cluster) or top-K global.
+        if len(select_ids) == 0:
+            self.logger.warning(
+                f"No samples met confidence threshold={threshold:.4f}. Activating fallback selection.")
+            per_cluster_best = []
+            for c in range(self.num_labels):
+                c_indices = np.where(assign_labels == c)[0]
+                if len(c_indices) == 0:
+                    continue
+                c_conf = confidences[c_indices]
+                best_local = c_indices[np.argmax(c_conf)]
+                per_cluster_best.append(best_local)
+            if len(per_cluster_best) == 0:
+                # Extremely degenerate; pick global top 1% or at least 1
+                k = max(1, int(0.01 * len(confidences)))
+                top_global = np.argsort(confidences)[-k:]
+                select_ids = top_global.tolist()
             else:
-                
-                best_sorted_indices = None
-                best_eval_score = 0
-                best_k_cand = None
-
-                for k_cand in k_candidate_proportions:
-
-                    k = max(int(len(cluster_samples) * k_cand), 1)
-                    nbrs = NearestNeighbors(n_neighbors=k+1, algorithm='auto').fit(cluster_samples)
-                    distances, indices = nbrs.kneighbors(cluster_samples)
-                    
-                    reachable_distances = np.mean(distances[:, 1:], axis=1) 
-                    density = 1 / reachable_distances  
-                    sorted_indices = np.argsort(density)
-
-                    tmp_select_indices = sorted_indices[-cutoff:]
-                    tmp_select_pos = [pos[i] for i in tmp_select_indices] 
-                    
-                    tmp_feats = feats[tmp_select_pos]
-                    tmp_assign_labels = assign_labels[tmp_select_pos]
-
-                    tree = KDTree(tmp_feats)
-                    _, ind = tree.query(tmp_feats, k=2)  
-                    nearest_neighbor_distances = np.array([tmp_feats[i] - tmp_feats[ind[i, 1]] for i in range(len(tmp_feats))])
-                    tmp_eval_score = np.mean(np.linalg.norm(nearest_neighbor_distances, axis=1))
-
-                    if tmp_eval_score > best_eval_score:
-               
-                        best_eval_score = tmp_eval_score
-                        best_k_cand = k_cand
-                        best_sorted_indices = sorted_indices
-
-                select_indices = best_sorted_indices[-cutoff:]
-                select_pos = [pos[i] for i in select_indices] 
-                select_ids.extend(select_pos)
-        
+                select_ids = per_cluster_best
+            self.logger.info(f"Fallback selected {len(select_ids)} samples (cluster representatives).")
 
         return np.array(assign_labels), select_ids, feats
                   
@@ -155,7 +147,11 @@ class UMCManager:
             threshold = args.thres + args.delta * epoch
 
             init_mechanism = 'k-means++' if epoch == 0 else 'centers'
-            pseudo_labels, select_ids, feats = self.clustering(args, init = init_mechanism, threshold = threshold)
+            pseudo_labels, select_ids, feats = self.clustering(args, init=init_mechanism, threshold=threshold)
+
+            # Store confidences for use in dataloaders / loss weighting
+            if hasattr(self, 'confidences'):
+                self.train_outputs['confidences'] = self.confidences
 
             if epoch > 0:
                 self.logger.info("***** Epoch: %s *****", str(epoch))
@@ -175,7 +171,7 @@ class UMCManager:
             nb_tr_examples, nb_tr_steps = 0, 0
             
             
-            for batch_sup in tqdm(pseudo_sup_train_dataloader, desc = 'Iteration'):
+            for batch_sup in tqdm(pseudo_sup_train_dataloader, desc='Iteration'):
 
                 text_feats = batch_sup['text_feats'].to(self.device)
                 video_feats = batch_sup['video_feats'].to(self.device)
@@ -194,8 +190,13 @@ class UMCManager:
                     norm_mlp_output_c = F.normalize(mlp_output_c)
 
                     contrastive_logits = torch.cat((norm_mlp_output_a.unsqueeze(1), norm_mlp_output_b.unsqueeze(1), norm_mlp_output_c.unsqueeze(1)), dim = 1)
-                    loss_sup = self.contrast_criterion(contrastive_logits, labels = label_ids, temperature = args.train_temperature_sup, device = self.device)
-
+                    # Contrastive supervised loss (per-sample) weighted by confidence
+                    loss_per_sample = self.contrast_criterion(contrastive_logits, labels=label_ids, temperature=args.train_temperature_sup, device=self.device, reduction='none')
+                    if 'confidences' in batch_sup:
+                        conf = batch_sup['confidences'].to(self.device)
+                        loss_sup = (loss_per_sample * conf).mean()
+                    else:
+                        loss_sup = loss_per_sample.mean()
                     loss = loss_sup
 
                     self.optimizer.zero_grad()

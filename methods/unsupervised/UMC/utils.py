@@ -18,14 +18,18 @@ def get_pseudo_dataloader(args, train_outputs, mode='pretrain', pseudo_labels=No
     audio = train_outputs['audio'] 
 
     if 'select_ids' in train_outputs.keys():
-        select_ids = train_outputs['select_ids']    
+        select_ids = train_outputs['select_ids']
                                            
     if pseudo_labels is None:
         pseudo_labels = train_outputs['label_ids']
 
+    confidences = train_outputs.get('confidences', None)
+
     if 'select_ids' in train_outputs.keys():
 
         pseudo_labels = pseudo_labels[select_ids]
+        if confidences is not None:
+            confidences = confidences[select_ids]
         text = [text[i] for i in select_ids]
         new_video = {}
 
@@ -37,11 +41,11 @@ def get_pseudo_dataloader(args, train_outputs, mode='pretrain', pseudo_labels=No
         new_audio['feats'] = [audio['feats'][i] for i in select_ids]
 
         train_label_ids = torch.tensor(pseudo_labels).unsqueeze(1)
-        train_data = MMDataset(train_label_ids, text, new_video, new_audio)
+        train_data = MMDataset(train_label_ids, text, new_video, new_audio, confidences=confidences)
 
     else:
         train_label_ids = torch.tensor(pseudo_labels).unsqueeze(1)
-        train_data = MMDataset(train_label_ids, text, video, audio)
+        train_data = MMDataset(train_label_ids, text, video, audio, confidences=confidences)
 
     sampler = RandomSampler(train_data)
 

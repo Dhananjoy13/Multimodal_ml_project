@@ -1,0 +1,528 @@
+2025-11-08 20:09:07,609 - ============================== Params ==============================
+2025-11-08 20:09:07,609 - logger_name: umc_umc_bert-base-uncased_MIntRec_0
+2025-11-08 20:09:07,609 - dataset: MIntRec
+2025-11-08 20:09:07,609 - multimodal_method: umc
+2025-11-08 20:09:07,609 - method: umc
+2025-11-08 20:09:07,609 - text_backbone: bert-base-uncased
+2025-11-08 20:09:07,609 - seed: 0
+2025-11-08 20:09:07,609 - num_workers: 16
+2025-11-08 20:09:07,609 - log_id: umc_umc_bert-base-uncased_MIntRec_0_2025-11-08-20-09-07
+2025-11-08 20:09:07,609 - gpu_id: 0
+2025-11-08 20:09:07,609 - data_path: Datasets
+2025-11-08 20:09:07,609 - train: True
+2025-11-08 20:09:07,609 - tune: False
+2025-11-08 20:09:07,609 - save_model: True
+2025-11-08 20:09:07,609 - save_results: True
+2025-11-08 20:09:07,609 - log_path: logs
+2025-11-08 20:09:07,609 - cache_path: cache
+2025-11-08 20:09:07,609 - video_data_path: video_data
+2025-11-08 20:09:07,609 - audio_data_path: audio_data
+2025-11-08 20:09:07,609 - video_feats_path: swin_feats.pkl
+2025-11-08 20:09:07,609 - audio_feats_path: wavlm_feats.pkl
+2025-11-08 20:09:07,609 - results_path: results
+2025-11-08 20:09:07,609 - output_path: outputs/MIntRec
+2025-11-08 20:09:07,609 - model_path: models
+2025-11-08 20:09:07,609 - config_file_name: umc_MIntRec
+2025-11-08 20:09:07,609 - results_file_name: results_umc.csv
+2025-11-08 20:09:07,609 - text_pretrained_model: bert-base-uncased
+2025-11-08 20:09:07,609 - text_seq_len: 30
+2025-11-08 20:09:07,609 - video_seq_len: 230
+2025-11-08 20:09:07,609 - audio_seq_len: 480
+2025-11-08 20:09:07,609 - text_feat_dim: 768
+2025-11-08 20:09:07,609 - video_feat_dim: 256
+2025-11-08 20:09:07,609 - audio_feat_dim: 768
+2025-11-08 20:09:07,609 - num_labels: 20
+2025-11-08 20:09:07,609 - num_train_examples: 1779
+2025-11-08 20:09:07,609 - pretrained_bert_model: bert-base-uncased
+2025-11-08 20:09:07,609 - pretrain_batch_size: 128
+2025-11-08 20:09:07,609 - train_batch_size: 128
+2025-11-08 20:09:07,609 - eval_batch_size: 128
+2025-11-08 20:09:07,609 - test_batch_size: 128
+2025-11-08 20:09:07,609 - num_pretrain_epochs: 100
+2025-11-08 20:09:07,609 - num_train_epochs: 100
+2025-11-08 20:09:07,609 - pretrain: [True]
+2025-11-08 20:09:07,609 - aligned_method: ctc
+2025-11-08 20:09:07,609 - need_aligned: False
+2025-11-08 20:09:07,609 - freeze_pretrain_bert_parameters: [False]
+2025-11-08 20:09:07,609 - freeze_train_bert_parameters: [False]
+2025-11-08 20:09:07,609 - pretrain_temperature: [0.2]
+2025-11-08 20:09:07,609 - train_temperature_sup: [1.4]
+2025-11-08 20:09:07,609 - train_temperature_unsup: [1]
+2025-11-08 20:09:07,609 - activation: tanh
+2025-11-08 20:09:07,609 - lr_pre: 2e-05
+2025-11-08 20:09:07,609 - lr: [0.0001, 0.0003, 0.001]
+2025-11-08 20:09:07,610 - delta: [0.01, 0.05]
+2025-11-08 20:09:07,610 - thres: [0.1]
+2025-11-08 20:09:07,610 - topk: [5]
+2025-11-08 20:09:07,610 - weight_decay: 0.01
+2025-11-08 20:09:07,610 - feat_dim: 768
+2025-11-08 20:09:07,610 - hidden_size: 768
+2025-11-08 20:09:07,610 - grad_clip: -1.0
+2025-11-08 20:09:07,610 - warmup_proportion: 0.1
+2025-11-08 20:09:07,610 - hidden_dropout_prob: 0.1
+2025-11-08 20:09:07,610 - weight: 1.0
+2025-11-08 20:09:07,610 - loss_mode: rdrop
+2025-11-08 20:09:07,610 - base_dim: 256
+2025-11-08 20:09:07,610 - nheads: 8
+2025-11-08 20:09:07,610 - attn_dropout: 0.1
+2025-11-08 20:09:07,610 - relu_dropout: 0.1
+2025-11-08 20:09:07,610 - embed_dropout: 0.1
+2025-11-08 20:09:07,610 - res_dropout: 0.0
+2025-11-08 20:09:07,610 - attn_mask: True
+2025-11-08 20:09:07,610 - encoder_layers_1: 1
+2025-11-08 20:09:07,610 - fusion_act: tanh
+2025-11-08 20:09:07,610 - pred_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0
+2025-11-08 20:09:07,610 - model_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0/models
+2025-11-08 20:09:07,610 - ============================== End Params ==============================
+2025-11-08 20:09:07,610 - Dynamic sweep arguments detected: pretrain=1, freeze_pretrain_bert_parameters=1, freeze_train_bert_parameters=1, pretrain_temperature=1, train_temperature_sup=1, train_temperature_unsup=1, lr=3, delta=2, thres=1, topk=1 (total combinations: 6).
+2025-11-08 20:09:07,610 - Running combination 1/6: pretrain=True, freeze_pretrain_bert_parameters=False, freeze_train_bert_parameters=False, pretrain_temperature=0.2, train_temperature_sup=1.4, train_temperature_unsup=1, lr=0.0001, delta=0.01, thres=0.1, topk=5
+2025-11-08 20:09:08,822 - Pre-training start...
+2025-11-08 20:09:19,524 - ***** Epoch: 1: Eval results *****
+2025-11-08 20:09:19,525 -   train_loss = 5.94085499218532
+2025-11-08 20:09:32,332 - ***** Epoch: 2: Eval results *****
+2025-11-08 20:09:32,332 -   train_loss = 5.886116981506348
+2025-11-08 20:09:47,903 - ***** Epoch: 3: Eval results *****
+2025-11-08 20:09:47,903 -   train_loss = 5.428127663476126
+2025-11-08 20:09:58,828 - ***** Epoch: 4: Eval results *****
+2025-11-08 20:09:58,828 -   train_loss = 4.535309416907174
+2025-11-08 20:10:09,793 - ***** Epoch: 5: Eval results *****
+2025-11-08 20:10:09,793 -   train_loss = 3.9481927837644304
+2025-11-08 20:10:20,675 - ***** Epoch: 6: Eval results *****
+2025-11-08 20:10:20,675 -   train_loss = 3.5929176466805592
+2025-11-08 20:10:31,212 - ***** Epoch: 7: Eval results *****
+2025-11-08 20:10:31,212 -   train_loss = 3.38163093158177
+2025-11-08 20:10:41,566 - ***** Epoch: 8: Eval results *****
+2025-11-08 20:10:41,566 -   train_loss = 3.2341994558061873
+2025-11-08 20:10:54,482 - ***** Epoch: 9: Eval results *****
+2025-11-08 20:10:54,482 -   train_loss = 3.0752172810690745
+2025-11-08 20:11:11,243 - ***** Epoch: 10: Eval results *****
+2025-11-08 20:11:11,244 -   train_loss = 2.9570032698767528
+2025-11-08 20:11:25,927 - ***** Epoch: 11: Eval results *****
+2025-11-08 20:11:25,928 -   train_loss = 2.8685473203659058
+2025-11-08 20:11:51,660 - ***** Epoch: 12: Eval results *****
+2025-11-08 20:11:51,660 -   train_loss = 2.781976188932146
+2025-11-08 20:12:03,166 - ***** Epoch: 13: Eval results *****
+2025-11-08 20:12:03,167 -   train_loss = 2.719891514096941
+2025-11-08 20:12:14,426 - ***** Epoch: 14: Eval results *****
+2025-11-08 20:12:14,427 -   train_loss = 2.6699428217751637
+2025-11-08 20:12:41,343 - ***** Epoch: 15: Eval results *****
+2025-11-08 20:12:41,343 -   train_loss = 2.6282823256083896
+2025-11-08 20:12:52,887 - ***** Epoch: 16: Eval results *****
+2025-11-08 20:12:52,887 -   train_loss = 2.5815277780805315
+2025-11-08 20:13:11,793 - ***** Epoch: 17: Eval results *****
+2025-11-08 20:13:11,793 -   train_loss = 2.547074351991926
+2025-11-08 20:13:24,344 - ***** Epoch: 18: Eval results *****
+2025-11-08 20:13:24,345 -   train_loss = 2.5294982535498485
+2025-11-08 20:13:43,398 - ***** Epoch: 19: Eval results *****
+2025-11-08 20:13:43,398 -   train_loss = 2.5085947854178294
+2025-11-08 20:14:08,408 - ***** Epoch: 20: Eval results *****
+2025-11-08 20:14:08,409 -   train_loss = 2.4706592048917497
+2025-11-08 20:14:21,664 - ***** Epoch: 21: Eval results *****
+2025-11-08 20:14:21,664 -   train_loss = 2.462063431739807
+2025-11-08 20:14:42,886 - ***** Epoch: 22: Eval results *****
+2025-11-08 20:14:42,886 -   train_loss = 2.4409899371010915
+2025-11-08 20:15:06,375 - ***** Epoch: 23: Eval results *****
+2025-11-08 20:15:06,375 -   train_loss = 2.4301771095820834
+2025-11-08 20:15:21,116 - ***** Epoch: 24: Eval results *****
+2025-11-08 20:15:21,116 -   train_loss = 2.4243186712265015
+2025-11-08 20:15:36,597 - ***** Epoch: 25: Eval results *****
+2025-11-08 20:15:36,598 -   train_loss = 2.4094321387154713
+2025-11-08 20:15:47,750 - ***** Epoch: 26: Eval results *****
+2025-11-08 20:15:47,751 -   train_loss = 2.3874659538269043
+2025-11-08 20:16:02,217 - ***** Epoch: 27: Eval results *****
+2025-11-08 20:16:02,217 -   train_loss = 2.3834827286856517
+2025-11-08 20:16:12,930 - ***** Epoch: 28: Eval results *****
+2025-11-08 20:16:12,930 -   train_loss = 2.37988885811397
+2025-11-08 20:16:37,630 - ***** Epoch: 29: Eval results *****
+2025-11-08 20:16:37,630 -   train_loss = 2.364146249634879
+2025-11-08 20:16:47,854 - ***** Epoch: 30: Eval results *****
+2025-11-08 20:16:47,854 -   train_loss = 2.351565888949803
+2025-11-08 20:16:58,214 - ***** Epoch: 31: Eval results *****
+2025-11-08 20:16:58,214 -   train_loss = 2.3555544785090854
+2025-11-08 20:17:22,896 - ***** Epoch: 32: Eval results *****
+2025-11-08 20:17:22,896 -   train_loss = 2.3496869461877004
+2025-11-08 20:17:39,874 - ***** Epoch: 33: Eval results *****
+2025-11-08 20:17:39,874 -   train_loss = 2.3290419578552246
+2025-11-08 20:17:58,135 - ***** Epoch: 34: Eval results *****
+2025-11-08 20:17:58,135 -   train_loss = 2.3281688690185547
+2025-11-08 20:18:08,034 - ***** Epoch: 35: Eval results *****
+2025-11-08 20:18:08,034 -   train_loss = 2.3292684044156755
+2025-11-08 20:18:18,470 - ***** Epoch: 36: Eval results *****
+2025-11-08 20:18:18,470 -   train_loss = 2.3139897414616177
+2025-11-08 20:18:31,621 - ***** Epoch: 37: Eval results *****
+2025-11-08 20:18:31,621 -   train_loss = 2.3080210515430997
+2025-11-08 20:18:42,404 - ***** Epoch: 38: Eval results *****
+2025-11-08 20:18:42,405 -   train_loss = 2.31271459375109
+2025-11-08 20:18:55,539 - ***** Epoch: 39: Eval results *****
+2025-11-08 20:18:55,539 -   train_loss = 2.292863062449864
+2025-11-08 20:19:13,816 - ***** Epoch: 40: Eval results *****
+2025-11-08 20:19:13,816 -   train_loss = 2.301414898463658
+2025-11-08 20:19:31,402 - ***** Epoch: 41: Eval results *****
+2025-11-08 20:19:31,402 -   train_loss = 2.2887335334505354
+2025-11-08 20:19:47,748 - ***** Epoch: 42: Eval results *****
+2025-11-08 20:19:47,748 -   train_loss = 2.287052733557565
+2025-11-08 20:20:05,555 - ***** Epoch: 43: Eval results *****
+2025-11-08 20:20:05,555 -   train_loss = 2.285340803010123
+2025-11-08 20:20:16,592 - ***** Epoch: 44: Eval results *****
+2025-11-08 20:20:16,593 -   train_loss = 2.2859967947006226
+2025-11-08 20:20:27,404 - ***** Epoch: 45: Eval results *****
+2025-11-08 20:20:27,404 -   train_loss = 2.280818837029593
+2025-11-08 20:20:38,273 - ***** Epoch: 46: Eval results *****
+2025-11-08 20:20:38,274 -   train_loss = 2.274696946144104
+2025-11-08 20:20:50,844 - ***** Epoch: 47: Eval results *****
+2025-11-08 20:20:50,844 -   train_loss = 2.26254175390516
+2025-11-08 20:21:03,502 - ***** Epoch: 48: Eval results *****
+2025-11-08 20:21:03,502 -   train_loss = 2.2631878512246266
+2025-11-08 20:21:24,752 - ***** Epoch: 49: Eval results *****
+2025-11-08 20:21:24,752 -   train_loss = 2.267202922276088
+2025-11-08 20:21:35,310 - ***** Epoch: 50: Eval results *****
+2025-11-08 20:21:35,310 -   train_loss = 2.2518348523548672
+2025-11-08 20:21:57,078 - ***** Epoch: 51: Eval results *****
+2025-11-08 20:21:57,079 -   train_loss = 2.2560219253812517
+2025-11-08 20:22:19,434 - ***** Epoch: 52: Eval results *****
+2025-11-08 20:22:19,435 -   train_loss = 2.2579272304262434
+2025-11-08 20:22:29,435 - ***** Epoch: 53: Eval results *****
+2025-11-08 20:22:29,436 -   train_loss = 2.248232126235962
+2025-11-08 20:22:39,765 - ***** Epoch: 54: Eval results *****
+2025-11-08 20:22:39,765 -   train_loss = 2.253779036658151
+2025-11-08 20:22:57,074 - ***** Epoch: 55: Eval results *****
+2025-11-08 20:22:57,074 -   train_loss = 2.250803368432181
+2025-11-08 20:23:19,766 - ***** Epoch: 56: Eval results *****
+2025-11-08 20:23:19,766 -   train_loss = 2.2457019090652466
+2025-11-08 20:23:29,808 - ***** Epoch: 57: Eval results *****
+2025-11-08 20:23:29,808 -   train_loss = 2.2259902272905623
+2025-11-08 20:23:42,548 - ***** Epoch: 58: Eval results *****
+2025-11-08 20:23:42,548 -   train_loss = 2.242330653326852
+2025-11-08 20:24:08,241 - ***** Epoch: 59: Eval results *****
+2025-11-08 20:24:08,241 -   train_loss = 2.2347360338483537
+2025-11-08 20:24:20,443 - ***** Epoch: 60: Eval results *****
+2025-11-08 20:24:20,443 -   train_loss = 2.225908245359148
+2025-11-08 20:24:31,136 - ***** Epoch: 61: Eval results *****
+2025-11-08 20:24:31,136 -   train_loss = 2.234411903790065
+2025-11-08 20:24:42,031 - ***** Epoch: 62: Eval results *****
+2025-11-08 20:24:42,031 -   train_loss = 2.226720997265407
+2025-11-08 20:24:56,796 - ***** Epoch: 63: Eval results *****
+2025-11-08 20:24:56,796 -   train_loss = 2.226717931883676
+2025-11-08 20:25:16,657 - ***** Epoch: 64: Eval results *****
+2025-11-08 20:25:16,658 -   train_loss = 2.219689522470747
+2025-11-08 20:25:42,841 - ***** Epoch: 65: Eval results *****
+2025-11-08 20:25:42,841 -   train_loss = 2.2185477869851247
+2025-11-08 20:25:55,744 - ***** Epoch: 66: Eval results *****
+2025-11-08 20:25:55,744 -   train_loss = 2.2294338941574097
+2025-11-08 20:26:16,559 - ***** Epoch: 67: Eval results *****
+2025-11-08 20:26:16,559 -   train_loss = 2.206818308149065
+2025-11-08 20:26:27,572 - ***** Epoch: 68: Eval results *****
+2025-11-08 20:26:27,572 -   train_loss = 2.2105453184672763
+2025-11-08 20:26:38,093 - ***** Epoch: 69: Eval results *****
+2025-11-08 20:26:38,093 -   train_loss = 2.217520066670009
+2025-11-08 20:26:50,443 - ***** Epoch: 70: Eval results *****
+2025-11-08 20:26:50,443 -   train_loss = 2.2036982604435513
+2025-11-08 20:27:02,307 - ***** Epoch: 71: Eval results *****
+2025-11-08 20:27:02,307 -   train_loss = 2.223562683377947
+2025-11-08 20:27:25,912 - ***** Epoch: 72: Eval results *****
+2025-11-08 20:27:25,912 -   train_loss = 2.20377140385764
+2025-11-08 20:27:36,268 - ***** Epoch: 73: Eval results *****
+2025-11-08 20:27:36,268 -   train_loss = 2.214606387274606
+2025-11-08 20:27:52,583 - ***** Epoch: 74: Eval results *****
+2025-11-08 20:27:52,584 -   train_loss = 2.2040525674819946
+2025-11-08 20:28:04,724 - ***** Epoch: 75: Eval results *****
+2025-11-08 20:28:04,724 -   train_loss = 2.2048720802579607
+2025-11-08 20:28:14,865 - ***** Epoch: 76: Eval results *****
+2025-11-08 20:28:14,865 -   train_loss = 2.2037230219159807
+2025-11-08 20:28:25,263 - ***** Epoch: 77: Eval results *****
+2025-11-08 20:28:25,263 -   train_loss = 2.213047674724034
+2025-11-08 20:28:36,577 - ***** Epoch: 78: Eval results *****
+2025-11-08 20:28:36,577 -   train_loss = 2.200906549181257
+2025-11-08 20:28:47,999 - ***** Epoch: 79: Eval results *****
+2025-11-08 20:28:48,000 -   train_loss = 2.204690490450178
+2025-11-08 20:29:05,679 - ***** Epoch: 80: Eval results *****
+2025-11-08 20:29:05,679 -   train_loss = 2.2161760330200195
+2025-11-08 20:29:28,391 - ***** Epoch: 81: Eval results *****
+2025-11-08 20:29:28,391 -   train_loss = 2.2012822798320224
+2025-11-08 20:29:54,206 - ***** Epoch: 82: Eval results *****
+2025-11-08 20:29:54,206 -   train_loss = 2.2086892979485646
+2025-11-08 20:30:04,279 - ***** Epoch: 83: Eval results *****
+2025-11-08 20:30:04,279 -   train_loss = 2.207347733633859
+2025-11-08 20:30:14,276 - ***** Epoch: 84: Eval results *****
+2025-11-08 20:30:14,276 -   train_loss = 2.2103497982025146
+2025-11-08 20:30:24,702 - ***** Epoch: 85: Eval results *****
+2025-11-08 20:30:24,702 -   train_loss = 2.1969533818108693
+2025-11-08 20:30:36,281 - ***** Epoch: 86: Eval results *****
+2025-11-08 20:30:36,281 -   train_loss = 2.1916549376079013
+2025-11-08 20:30:46,487 - ***** Epoch: 87: Eval results *****
+2025-11-08 20:30:46,488 -   train_loss = 2.1997037955692837
+2025-11-08 20:30:57,449 - ***** Epoch: 88: Eval results *****
+2025-11-08 20:30:57,449 -   train_loss = 2.19694299357278
+2025-11-08 20:31:08,288 - ***** Epoch: 89: Eval results *****
+2025-11-08 20:31:08,288 -   train_loss = 2.203840528215681
+2025-11-08 20:31:29,563 - ***** Epoch: 90: Eval results *****
+2025-11-08 20:31:29,564 -   train_loss = 2.206119792801993
+2025-11-08 20:31:44,559 - ***** Epoch: 91: Eval results *****
+2025-11-08 20:31:44,560 -   train_loss = 2.1969752482005527
+2025-11-08 20:31:57,297 - ***** Epoch: 92: Eval results *****
+2025-11-08 20:31:57,297 -   train_loss = 2.2056942326681956
+2025-11-08 20:32:08,782 - ***** Epoch: 93: Eval results *****
+2025-11-08 20:32:08,782 -   train_loss = 2.2153352158410207
+2025-11-08 20:32:20,028 - ***** Epoch: 94: Eval results *****
+2025-11-08 20:32:20,028 -   train_loss = 2.205382091658456
+2025-11-08 20:32:30,603 - ***** Epoch: 95: Eval results *****
+2025-11-08 20:32:30,603 -   train_loss = 2.2021237100873674
+2025-11-08 20:32:41,227 - ***** Epoch: 96: Eval results *****
+2025-11-08 20:32:41,227 -   train_loss = 2.1936697449002946
+2025-11-08 20:32:52,109 - ***** Epoch: 97: Eval results *****
+2025-11-08 20:32:52,109 -   train_loss = 2.19516168321882
+2025-11-08 20:33:02,598 - ***** Epoch: 98: Eval results *****
+2025-11-08 20:33:02,598 -   train_loss = 2.2022063732147217
+2025-11-08 20:33:16,611 - ***** Epoch: 99: Eval results *****
+2025-11-08 20:33:16,611 -   train_loss = 2.1933304922921315
+2025-11-08 20:33:31,350 - ***** Epoch: 100: Eval results *****
+2025-11-08 20:33:31,350 -   train_loss = 2.204817073685782
+2025-11-08 20:33:32,317 - Pre-training finished...
+2025-11-08 20:33:33,118 - Multimodal Intent Recognition begins...
+2025-11-08 20:33:33,119 - Training begins...
+2025-11-08 20:33:33,286 - Parameter diagnostics: trainable=111850752 / total=111850752 (100.00%)
+2025-11-08 20:33:33,286 - No frozen BERT parameters detected (good for full fine-tuning).
+2025-11-08 20:33:46,040 - Initializing centroids with K-means++...
+2025-11-08 20:33:46,955 - K-means++ used 0.91 s
+2025-11-08 20:33:59,057 - Epoch 0 summary: LR=1.2e-05 SupLoss=5.61673 UnsupLoss=6.163559766916128 AvgGradNorm=0.1373
+2025-11-08 20:33:59,058 - Epoch 0: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:34:05,795 - K-means used 0.04 s
+2025-11-08 20:34:06,046 - ***** Epoch: 1 *****
+2025-11-08 20:34:06,047 - Supervised Training Loss: 5.616730
+2025-11-08 20:34:06,047 - Unsupervised Training Loss: 6.163560
+2025-11-08 20:34:13,392 - Epoch 1 summary: LR=2.4e-05 SupLoss=5.78730 UnsupLoss=6.09578433403602 AvgGradNorm=0.1792
+2025-11-08 20:34:13,393 - Epoch 1: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:34:20,992 - K-means used 0.08 s
+2025-11-08 20:34:21,275 - ***** Epoch: 2 *****
+2025-11-08 20:34:21,275 - Supervised Training Loss: 5.787300
+2025-11-08 20:34:21,275 - Unsupervised Training Loss: 6.095780
+2025-11-08 20:34:28,186 - Epoch 2 summary: LR=3.6e-05 SupLoss=5.87337 UnsupLoss=5.971763610839844 AvgGradNorm=0.3961
+2025-11-08 20:34:28,186 - Epoch 2: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:34:35,516 - K-means used 0.05 s
+2025-11-08 20:34:35,802 - ***** Epoch: 3 *****
+2025-11-08 20:34:35,802 - Supervised Training Loss: 5.873370
+2025-11-08 20:34:35,802 - Unsupervised Training Loss: 5.971760
+2025-11-08 20:34:42,606 - Epoch 3 summary: LR=4.8e-05 SupLoss=5.84692 UnsupLoss=5.8146485548753 AvgGradNorm=1.3371
+2025-11-08 20:34:42,607 - Epoch 3: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:34:50,524 - K-means used 0.07 s
+2025-11-08 20:34:50,809 - ***** Epoch: 4 *****
+2025-11-08 20:34:50,809 - Supervised Training Loss: 5.846920
+2025-11-08 20:34:50,809 - Unsupervised Training Loss: 5.814650
+2025-11-08 20:34:58,187 - Epoch 4 summary: LR=6e-05 SupLoss=5.84499 UnsupLoss=5.623420807031485 AvgGradNorm=1.7249
+2025-11-08 20:34:58,188 - Epoch 4: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:35:06,595 - K-means used 0.05 s
+2025-11-08 20:35:06,837 - ***** Epoch: 5 *****
+2025-11-08 20:35:06,837 - Supervised Training Loss: 5.844990
+2025-11-08 20:35:06,837 - Unsupervised Training Loss: 5.623420
+2025-11-08 20:35:13,819 - Epoch 5 summary: LR=7.12e-05 SupLoss=5.85863 UnsupLoss=5.800059874852498 AvgGradNorm=1.2600
+2025-11-08 20:35:13,819 - Epoch 5: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:35:20,968 - K-means used 0.04 s
+2025-11-08 20:35:21,229 - ***** Epoch: 6 *****
+2025-11-08 20:35:21,229 - Supervised Training Loss: 5.858630
+2025-11-08 20:35:21,229 - Unsupervised Training Loss: 5.800060
+2025-11-08 20:35:27,843 - Epoch 6 summary: LR=8.32e-05 SupLoss=5.14681 UnsupLoss=5.723130941390991 AvgGradNorm=1.2932
+2025-11-08 20:35:27,843 - Epoch 6: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:35:34,333 - K-means used 0.06 s
+2025-11-08 20:35:34,573 - ***** Epoch: 7 *****
+2025-11-08 20:35:34,573 - Supervised Training Loss: 5.146810
+2025-11-08 20:35:34,573 - Unsupervised Training Loss: 5.723130
+2025-11-08 20:35:40,939 - Epoch 7 summary: LR=9.52e-05 SupLoss=5.36742 UnsupLoss=5.66477100054423 AvgGradNorm=1.0779
+2025-11-08 20:35:40,940 - Epoch 7: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:35:47,185 - K-means used 0.06 s
+2025-11-08 20:35:47,434 - ***** Epoch: 8 *****
+2025-11-08 20:35:47,434 - Supervised Training Loss: 5.367420
+2025-11-08 20:35:47,434 - Unsupervised Training Loss: 5.664770
+2025-11-08 20:35:53,732 - Epoch 8 summary: LR=9.91388e-05 SupLoss=5.52852 UnsupLoss=5.594251394271851 AvgGradNorm=1.2105
+2025-11-08 20:35:53,733 - Epoch 8: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:36:00,150 - K-means used 0.04 s
+2025-11-08 20:36:00,396 - ***** Epoch: 9 *****
+2025-11-08 20:36:00,396 - Supervised Training Loss: 5.528520
+2025-11-08 20:36:00,396 - Unsupervised Training Loss: 5.594250
+2025-11-08 20:36:07,954 - Epoch 9 summary: LR=9.77033e-05 SupLoss=5.54628 UnsupLoss=5.566947380701701 AvgGradNorm=1.1693
+2025-11-08 20:36:07,955 - Epoch 9: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:36:14,949 - K-means used 0.06 s
+2025-11-08 20:36:15,203 - ***** Epoch: 10 *****
+2025-11-08 20:36:15,203 - Supervised Training Loss: 5.546280
+2025-11-08 20:36:15,203 - Unsupervised Training Loss: 5.566950
+2025-11-08 20:36:21,363 - Epoch 10 summary: LR=9.62679e-05 SupLoss=5.66355 UnsupLoss=5.454678535461426 AvgGradNorm=0.9395
+2025-11-08 20:36:21,364 - Epoch 10: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:36:29,160 - K-means used 0.04 s
+2025-11-08 20:36:29,520 - ***** Epoch: 11 *****
+2025-11-08 20:36:29,520 - Supervised Training Loss: 5.663550
+2025-11-08 20:36:29,520 - Unsupervised Training Loss: 5.454680
+2025-11-08 20:36:36,092 - Epoch 11 summary: LR=9.49282e-05 SupLoss=5.70897 UnsupLoss=5.6202708157626065 AvgGradNorm=0.8619
+2025-11-08 20:36:36,093 - Epoch 11: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:36:44,056 - K-means used 0.05 s
+2025-11-08 20:36:44,316 - ***** Epoch: 12 *****
+2025-11-08 20:36:44,316 - Supervised Training Loss: 5.708970
+2025-11-08 20:36:44,316 - Unsupervised Training Loss: 5.620270
+2025-11-08 20:36:50,848 - Epoch 12 summary: LR=9.35885e-05 SupLoss=5.70521 UnsupLoss=5.5918496738780625 AvgGradNorm=0.7161
+2025-11-08 20:36:50,849 - Epoch 12: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:36:57,777 - K-means used 0.04 s
+2025-11-08 20:36:58,146 - ***** Epoch: 13 *****
+2025-11-08 20:36:58,146 - Supervised Training Loss: 5.705210
+2025-11-08 20:36:58,146 - Unsupervised Training Loss: 5.591850
+2025-11-08 20:37:05,271 - Epoch 13 summary: LR=9.21531e-05 SupLoss=5.28316 UnsupLoss=5.543058438734575 AvgGradNorm=0.6775
+2025-11-08 20:37:05,272 - Epoch 13: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:37:13,388 - K-means used 0.04 s
+2025-11-08 20:37:13,732 - ***** Epoch: 14 *****
+2025-11-08 20:37:13,732 - Supervised Training Loss: 5.283160
+2025-11-08 20:37:13,732 - Unsupervised Training Loss: 5.543060
+2025-11-08 20:37:24,353 - Epoch 14 summary: LR=9.07177e-05 SupLoss=5.40010 UnsupLoss=5.511534257368608 AvgGradNorm=0.5559
+2025-11-08 20:37:24,354 - Epoch 14: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:37:30,347 - K-means used 0.04 s
+2025-11-08 20:37:30,623 - ***** Epoch: 15 *****
+2025-11-08 20:37:30,623 - Supervised Training Loss: 5.400100
+2025-11-08 20:37:30,623 - Unsupervised Training Loss: 5.511530
+2025-11-08 20:37:37,190 - Epoch 15 summary: LR=8.92823e-05 SupLoss=5.49559 UnsupLoss=5.476105559955943 AvgGradNorm=0.7575
+2025-11-08 20:37:37,190 - Epoch 15: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:37:43,321 - K-means used 0.03 s
+2025-11-08 20:37:43,569 - ***** Epoch: 16 *****
+2025-11-08 20:37:43,569 - Supervised Training Loss: 5.495590
+2025-11-08 20:37:43,569 - Unsupervised Training Loss: 5.476110
+2025-11-08 20:37:49,573 - Epoch 16 summary: LR=8.78469e-05 SupLoss=5.53191 UnsupLoss=5.4516542608087715 AvgGradNorm=0.8494
+2025-11-08 20:37:49,573 - Epoch 16: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:37:55,746 - K-means used 0.05 s
+2025-11-08 20:37:56,006 - ***** Epoch: 17 *****
+2025-11-08 20:37:56,007 - Supervised Training Loss: 5.531910
+2025-11-08 20:37:56,007 - Unsupervised Training Loss: 5.451650
+2025-11-08 20:38:03,990 - Epoch 17 summary: LR=8.64115e-05 SupLoss=5.58339 UnsupLoss=5.399563811042092 AvgGradNorm=0.7286
+2025-11-08 20:38:03,991 - Epoch 17: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:38:10,422 - K-means used 0.04 s
+2025-11-08 20:38:10,792 - ***** Epoch: 18 *****
+2025-11-08 20:38:10,793 - Supervised Training Loss: 5.583390
+2025-11-08 20:38:10,793 - Unsupervised Training Loss: 5.399560
+2025-11-08 20:38:17,547 - Epoch 18 summary: LR=8.49761e-05 SupLoss=5.62894 UnsupLoss=5.2845002521168105 AvgGradNorm=0.8941
+2025-11-08 20:38:17,548 - Epoch 18: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:38:24,455 - K-means used 0.04 s
+2025-11-08 20:38:24,775 - ***** Epoch: 19 *****
+2025-11-08 20:38:24,775 - Supervised Training Loss: 5.628940
+2025-11-08 20:38:24,775 - Unsupervised Training Loss: 5.284500
+2025-11-08 20:38:31,265 - Epoch 19 summary: LR=8.36364e-05 SupLoss=5.67958 UnsupLoss=5.526105308532715 AvgGradNorm=0.7174
+2025-11-08 20:38:31,266 - Epoch 19: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:38:39,223 - K-means used 0.03 s
+2025-11-08 20:38:39,640 - ***** Epoch: 20 *****
+2025-11-08 20:38:39,640 - Supervised Training Loss: 5.679580
+2025-11-08 20:38:39,640 - Unsupervised Training Loss: 5.526110
+2025-11-08 20:38:46,578 - Epoch 20 summary: LR=8.2201e-05 SupLoss=5.20799 UnsupLoss=5.510544919967652 AvgGradNorm=0.9647
+2025-11-08 20:38:46,579 - Epoch 20: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:38:55,113 - K-means used 0.03 s
+2025-11-08 20:38:55,536 - ***** Epoch: 21 *****
+2025-11-08 20:38:55,537 - Supervised Training Loss: 5.207990
+2025-11-08 20:38:55,537 - Unsupervised Training Loss: 5.510540
+2025-11-08 20:39:02,596 - Epoch 21 summary: LR=8.07656e-05 SupLoss=5.38891 UnsupLoss=5.494724607467651 AvgGradNorm=1.0571
+2025-11-08 20:39:02,597 - Epoch 21: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:39:10,201 - K-means used 0.04 s
+2025-11-08 20:39:10,518 - ***** Epoch: 22 *****
+2025-11-08 20:39:10,518 - Supervised Training Loss: 5.388910
+2025-11-08 20:39:10,518 - Unsupervised Training Loss: 5.494720
+2025-11-08 20:39:17,678 - Epoch 22 summary: LR=7.93301e-05 SupLoss=5.48437 UnsupLoss=5.466245460510254 AvgGradNorm=0.7799
+2025-11-08 20:39:17,679 - Epoch 22: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:39:24,412 - K-means used 0.04 s
+2025-11-08 20:39:24,697 - ***** Epoch: 23 *****
+2025-11-08 20:39:24,698 - Supervised Training Loss: 5.484370
+2025-11-08 20:39:24,698 - Unsupervised Training Loss: 5.466250
+2025-11-08 20:39:31,677 - Epoch 23 summary: LR=7.78947e-05 SupLoss=5.53249 UnsupLoss=5.425921154022217 AvgGradNorm=0.6634
+2025-11-08 20:39:31,677 - Epoch 23: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:39:38,117 - K-means used 0.04 s
+2025-11-08 20:39:38,421 - ***** Epoch: 24 *****
+2025-11-08 20:39:38,421 - Supervised Training Loss: 5.532490
+2025-11-08 20:39:38,421 - Unsupervised Training Loss: 5.425920
+2025-11-08 20:39:44,954 - Epoch 24 summary: LR=7.64593e-05 SupLoss=5.57502 UnsupLoss=5.379720306396484 AvgGradNorm=0.7419
+2025-11-08 20:39:44,955 - Epoch 24: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:39:53,603 - K-means used 0.06 s
+2025-11-08 20:39:54,039 - ***** Epoch: 25 *****
+2025-11-08 20:39:54,040 - Supervised Training Loss: 5.575020
+2025-11-08 20:39:54,040 - Unsupervised Training Loss: 5.379720
+2025-11-08 20:40:00,442 - Epoch 25 summary: LR=7.50239e-05 SupLoss=5.60892 UnsupLoss=5.297766065597534 AvgGradNorm=0.6054
+2025-11-08 20:40:00,443 - Epoch 25: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:40:07,363 - K-means used 0.04 s
+2025-11-08 20:40:07,669 - ***** Epoch: 26 *****
+2025-11-08 20:40:07,670 - Supervised Training Loss: 5.608920
+2025-11-08 20:40:07,670 - Unsupervised Training Loss: 5.297770
+2025-11-08 20:40:14,063 - Epoch 26 summary: LR=7.36842e-05 SupLoss=5.64645 UnsupLoss=5.512113783094618 AvgGradNorm=0.7049
+2025-11-08 20:40:14,064 - Epoch 26: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:40:20,771 - K-means used 0.04 s
+2025-11-08 20:40:21,215 - ***** Epoch: 27 *****
+2025-11-08 20:40:21,215 - Supervised Training Loss: 5.646450
+2025-11-08 20:40:21,215 - Unsupervised Training Loss: 5.512110
+2025-11-08 20:40:27,544 - Epoch 27 summary: LR=7.22488e-05 SupLoss=5.22448 UnsupLoss=5.4952132436964245 AvgGradNorm=0.7905
+2025-11-08 20:40:27,544 - Epoch 27: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:40:33,797 - K-means used 0.04 s
+2025-11-08 20:40:34,135 - ***** Epoch: 28 *****
+2025-11-08 20:40:34,135 - Supervised Training Loss: 5.224480
+2025-11-08 20:40:34,135 - Unsupervised Training Loss: 5.495210
+2025-11-08 20:40:40,555 - Epoch 28 summary: LR=7.08134e-05 SupLoss=5.37424 UnsupLoss=5.4795379638671875 AvgGradNorm=0.6369
+2025-11-08 20:40:40,556 - Epoch 28: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:40:47,021 - K-means used 0.04 s
+2025-11-08 20:40:47,364 - ***** Epoch: 29 *****
+2025-11-08 20:40:47,364 - Supervised Training Loss: 5.374240
+2025-11-08 20:40:47,364 - Unsupervised Training Loss: 5.479540
+2025-11-08 20:40:53,490 - Epoch 29 summary: LR=6.9378e-05 SupLoss=5.48519 UnsupLoss=5.444236225552029 AvgGradNorm=0.7401
+2025-11-08 20:40:53,490 - Epoch 29: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:40:59,713 - K-means used 0.04 s
+2025-11-08 20:41:00,046 - ***** Epoch: 30 *****
+2025-11-08 20:41:00,046 - Supervised Training Loss: 5.485190
+2025-11-08 20:41:00,046 - Unsupervised Training Loss: 5.444240
+2025-11-08 20:41:06,725 - Epoch 30 summary: LR=6.79426e-05 SupLoss=5.54322 UnsupLoss=5.403027852376302 AvgGradNorm=0.6045
+2025-11-08 20:41:06,726 - Epoch 30: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:41:14,454 - K-means used 0.03 s
+2025-11-08 20:41:14,921 - ***** Epoch: 31 *****
+2025-11-08 20:41:14,921 - Supervised Training Loss: 5.543220
+2025-11-08 20:41:14,921 - Unsupervised Training Loss: 5.403030
+2025-11-08 20:41:21,734 - Epoch 31 summary: LR=6.65072e-05 SupLoss=5.57866 UnsupLoss=5.373360051049127 AvgGradNorm=0.6244
+2025-11-08 20:41:21,735 - Epoch 31: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:41:29,537 - K-means used 0.02 s
+2025-11-08 20:41:29,940 - ***** Epoch: 32 *****
+2025-11-08 20:41:29,940 - Supervised Training Loss: 5.578660
+2025-11-08 20:41:29,940 - Unsupervised Training Loss: 5.373360
+2025-11-08 20:41:36,893 - Epoch 32 summary: LR=6.50718e-05 SupLoss=5.61259 UnsupLoss=5.279202991061741 AvgGradNorm=0.5295
+2025-11-08 20:41:36,893 - Epoch 32: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:41:44,692 - K-means used 0.05 s
+2025-11-08 20:41:45,199 - ***** Epoch: 33 *****
+2025-11-08 20:41:45,199 - Supervised Training Loss: 5.612590
+2025-11-08 20:41:45,200 - Unsupervised Training Loss: 5.279200
+2025-11-08 20:41:52,158 - Epoch 33 summary: LR=6.37321e-05 SupLoss=5.63325 UnsupLoss=5.502404749393463 AvgGradNorm=0.6321
+2025-11-08 20:41:52,159 - Epoch 33: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:41:59,364 - K-means used 0.03 s
+2025-11-08 20:41:59,901 - ***** Epoch: 34 *****
+2025-11-08 20:41:59,901 - Supervised Training Loss: 5.633250
+2025-11-08 20:41:59,901 - Unsupervised Training Loss: 5.502400
+2025-11-08 20:42:09,933 - Epoch 34 summary: LR=6.22967e-05 SupLoss=5.14193 UnsupLoss=5.487748920917511 AvgGradNorm=0.7484
+2025-11-08 20:42:09,934 - Epoch 34: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:42:16,656 - K-means used 0.03 s
+2025-11-08 20:42:17,167 - ***** Epoch: 35 *****
+2025-11-08 20:42:17,167 - Supervised Training Loss: 5.141930
+2025-11-08 20:42:17,167 - Unsupervised Training Loss: 5.487750
+2025-11-08 20:42:23,906 - Epoch 35 summary: LR=6.08612e-05 SupLoss=5.40342 UnsupLoss=5.466850996017456 AvgGradNorm=0.7171
+2025-11-08 20:42:23,907 - Epoch 35: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:42:30,896 - K-means used 0.03 s
+2025-11-08 20:42:31,365 - ***** Epoch: 36 *****
+2025-11-08 20:42:31,365 - Supervised Training Loss: 5.403420
+2025-11-08 20:42:31,365 - Unsupervised Training Loss: 5.466850
+2025-11-08 20:42:38,742 - Epoch 36 summary: LR=5.94258e-05 SupLoss=5.48040 UnsupLoss=5.436484158039093 AvgGradNorm=0.6972
+2025-11-08 20:42:38,743 - Epoch 36: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:42:45,650 - K-means used 0.02 s
+2025-11-08 20:42:46,159 - ***** Epoch: 37 *****
+2025-11-08 20:42:46,159 - Supervised Training Loss: 5.480400
+2025-11-08 20:42:46,160 - Unsupervised Training Loss: 5.436480
+2025-11-08 20:42:53,600 - Epoch 37 summary: LR=5.79904e-05 SupLoss=5.53429 UnsupLoss=5.404963493347168 AvgGradNorm=0.6286
+2025-11-08 20:42:53,600 - Epoch 37: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:43:00,722 - K-means used 0.02 s
+2025-11-08 20:43:01,237 - ***** Epoch: 38 *****
+2025-11-08 20:43:01,237 - Supervised Training Loss: 5.534290
+2025-11-08 20:43:01,237 - Unsupervised Training Loss: 5.404960
+2025-11-08 20:43:07,561 - Epoch 38 summary: LR=5.6555e-05 SupLoss=5.58100 UnsupLoss=5.364412784576416 AvgGradNorm=0.7935
+2025-11-08 20:43:07,562 - Epoch 38: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:43:15,180 - K-means used 0.04 s
+2025-11-08 20:43:15,740 - ***** Epoch: 39 *****
+2025-11-08 20:43:15,740 - Supervised Training Loss: 5.581000
+2025-11-08 20:43:15,740 - Unsupervised Training Loss: 5.364410
+2025-11-08 20:43:22,936 - Epoch 39 summary: LR=5.51196e-05 SupLoss=5.60587 UnsupLoss=5.294895350933075 AvgGradNorm=0.9007
+2025-11-08 20:43:22,938 - Epoch 39: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']
+2025-11-08 20:43:31,423 - K-means used 0.03 s
+2025-11-08 20:43:32,034 - ***** Epoch: 40 *****
+2025-11-08 20:43:32,034 - Supervised Training Loss: 5.605870
+2025-11-08 20:43:32,034 - Unsupervised Training Loss: 5.294900
+2025-11-08 20:43:38,934 - Epoch 40 summary: LR=5.37799e-05 SupLoss=5.63741 UnsupLoss=5.500037602015904 AvgGradNorm=0.7377
+2025-11-08 20:43:38,935 - Epoch 40: 6 trainable parameters without gradients. Example: ['method_model.backbone.text_embedding.bert.pooler.dense.weight', 'method_model.backbone.text_embedding.bert.pooler.dense.bias', 'method_model.backbone.shared_embedding_layer.2.weight', 'method_model.backbone.shared_embedding_layer.2.bias', 'method_model.backbone.fusion_layer.2.weight']

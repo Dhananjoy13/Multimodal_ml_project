@@ -8,7 +8,7 @@ class SupConLoss(nn.Module):
         super(SupConLoss, self).__init__()
         self.contrast_mode = contrast_mode
 
-    def forward(self, features, labels=None, mask=None, temperature = 0.07, device = None):
+    def forward(self, features, labels=None, mask=None, temperature=0.07, device=None, reduction='mean'):
         """Compute loss for model. If both `labels` and `mask` are None,
         it degenerates to SimCLR unsupervised loss:
         https://arxiv.org/pdf/2002.05709.pdf
@@ -82,9 +82,17 @@ class SupConLoss(nn.Module):
         mean_log_prob_pos = (mask * log_prob).sum(1) / mask.sum(1)
         
 
-        # loss
-        loss = - mean_log_prob_pos
-        loss = loss.view(anchor_count, batch_size).mean()
+        # loss per anchor (flattened anchors then grouped back to samples)
+        loss = -mean_log_prob_pos  # shape (batch_size * anchor_count)
+        loss = loss.view(anchor_count, batch_size)  # (anchor_count, batch_size)
 
-        return loss
+        # Average across views first to get per-sample loss
+        per_sample_loss = loss.mean(dim=0)  # (batch_size,)
+
+        if reduction == 'none':
+            return per_sample_loss
+        elif reduction == 'sum':
+            return per_sample_loss.sum()
+        else:  # 'mean'
+            return per_sample_loss.mean()
     
