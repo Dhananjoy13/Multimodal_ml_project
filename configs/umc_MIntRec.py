@@ -29,7 +29,8 @@ class Param():
                 'test_batch_size': 128,
                 'num_pretrain_epochs': 100,
                 'num_train_epochs': 100,
-                'pretrain': [False],
+                # Enable pretraining stage; will run contrastive pretrain before iterative clustering
+                'pretrain': [True],
                 'aligned_method': 'ctc',
                 'need_aligned': False,
                 'text_feat_dim': 768,
@@ -38,8 +39,9 @@ class Param():
                 'freeze_pretrain_bert_parameters': [True],
                 'freeze_train_bert_parameters': [True],
                 'pretrain_temperature': [0.2],
-                'train_temperature_sup': [1.4],
-                'train_temperature_unsup': [1],
+                # Tune supervised and unsupervised temperatures for contrastive loss
+                'train_temperature_sup': [1.2, 1.4],
+                'train_temperature_unsup': [0.7, 1.0],
                 'activation': 'tanh',
                 'lr_pre': 2e-5,
                 'lr': [3e-4],
