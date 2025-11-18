@@ -32,16 +32,23 @@ class Param():
                 'pretrain': [False],
                 'aligned_method': 'ctc',
                 'need_aligned': False,
+                # Explicit feature dims for IEMOCAP-DA
+                # NOTE: extracted Swin features in this repo are 1024-d per frame
+                'text_feat_dim': 768,
+                'video_feat_dim': 1024,
+                'audio_feat_dim': 768,
                 'freeze_pretrain_bert_parameters': True,
                 'freeze_train_bert_parameters': True,
                 'pretrain_temperature': [0.2],
-                'train_temperature_sup': [10],
-                'train_temperature_unsup': [20],
+                # Contrastive temperatures aligned with other configs
+                'train_temperature_sup': [1.4],
+                'train_temperature_unsup': [1.0],
                 'activation': 'tanh',
                 'lr_pre': 2e-5,
                 'lr': [5e-4],
-                'delta': [0.05],
-                'thres': [0.1],
+                # Confidence threshold schedule (softened)
+                'delta': [0.02],
+                'thres': [0.05],
                 'topk': [5],
                 'weight_decay': 0.01,
                 'feat_dim': 768,
@@ -60,6 +67,26 @@ class Param():
                 'attn_mask': True,
                 'encoder_layers_1': 1,
                 'fusion_act': 'tanh',
+                # UMAP hyperparameters for clustering dimensionality reduction
+                # UMAP hyperparameters for clustering dimensionality reduction
+                # Consider tuning `n_neighbors` and `n_components` per dataset;
+                # IEMOCAP benefits from slightly larger neighborhood for temporal features.
+                'umap_n_neighbors': 15,
+                'umap_min_dist': 0.1,
+                'umap_n_components': 64,
+                'umap_metric': 'cosine',
+                # Confidence control
+                'max_conf_threshold': 0.15,
+                'hq_min_ratio': 0.15,
+                'hq_min_abs': 200,
+                # Align test clustering with train
+                'use_umap_in_test': True,
+                # HQ selection strategy: 'threshold' (original) or 'adaptive'
+                'hq_selection_mode': 'adaptive',
+                # Target ratio for adaptive HQ selection (overrides min ratio if larger)
+                'hq_target_ratio': 0.25,
+                # Weight to scale unsupervised contrastive loss (reduce if it dominates)
+                'unsup_loss_weight': 0.3,
             }
         else:
             print('Not Supported Multimodal Method')

@@ -1,0 +1,2 @@
+NMI,ARI,ACC,fmi,dataset,method,multimodal_method,text_backbone,log_id,seed,num_pretrain_epochs,num_train_epochs,pretrain,pretrain_temperature,train_temperature_sup,train_temperature_unsup,lr_pre,lr,delta,thres,topk,grad_clip,base_dim
+23.42,13.08,26.83,25.51,MELD-DA,umc,umc,bert-base-uncased,umc_umc_bert-base-uncased_MELD-DA_0_2025-11-18-00-54-14,0,100,47.5,True,0.2,1.4,1.0,2e-05,0.0002,0.02,0.05,5,-1.0,256

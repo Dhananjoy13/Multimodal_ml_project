@@ -1,0 +1,410 @@
+2025-11-15 13:59:23,937 - ============================== Params ==============================
+2025-11-15 13:59:23,937 - logger_name: umc_umc_bert-base-uncased_MIntRec_0
+2025-11-15 13:59:23,937 - dataset: MIntRec
+2025-11-15 13:59:23,937 - multimodal_method: umc
+2025-11-15 13:59:23,937 - method: umc
+2025-11-15 13:59:23,937 - text_backbone: bert-base-uncased
+2025-11-15 13:59:23,937 - seed: 0
+2025-11-15 13:59:23,937 - num_workers: 16
+2025-11-15 13:59:23,937 - log_id: umc_umc_bert-base-uncased_MIntRec_0_2025-11-15-13-59-23
+2025-11-15 13:59:23,937 - gpu_id: 0
+2025-11-15 13:59:23,937 - data_path: Datasets
+2025-11-15 13:59:23,937 - train: True
+2025-11-15 13:59:23,937 - tune: False
+2025-11-15 13:59:23,937 - save_model: True
+2025-11-15 13:59:23,937 - save_results: True
+2025-11-15 13:59:23,937 - log_path: logs
+2025-11-15 13:59:23,937 - cache_path: cache
+2025-11-15 13:59:23,937 - video_data_path: video_data
+2025-11-15 13:59:23,937 - audio_data_path: audio_data
+2025-11-15 13:59:23,937 - video_feats_path: swin_feats.pkl
+2025-11-15 13:59:23,937 - audio_feats_path: wavlm_feats.pkl
+2025-11-15 13:59:23,937 - results_path: results
+2025-11-15 13:59:23,937 - output_path: outputs/MIntRec
+2025-11-15 13:59:23,937 - model_path: models
+2025-11-15 13:59:23,937 - config_file_name: umc_MIntRec
+2025-11-15 13:59:23,937 - results_file_name: results_umc.csv
+2025-11-15 13:59:23,937 - text_pretrained_model: bert-base-uncased
+2025-11-15 13:59:23,937 - text_seq_len: 30
+2025-11-15 13:59:23,937 - video_seq_len: 230
+2025-11-15 13:59:23,937 - audio_seq_len: 480
+2025-11-15 13:59:23,937 - text_feat_dim: 768
+2025-11-15 13:59:23,937 - video_feat_dim: 256
+2025-11-15 13:59:23,937 - audio_feat_dim: 768
+2025-11-15 13:59:23,937 - num_labels: 20
+2025-11-15 13:59:23,937 - num_train_examples: 1779
+2025-11-15 13:59:23,937 - pretrained_bert_model: bert-base-uncased
+2025-11-15 13:59:23,937 - pretrain_batch_size: 128
+2025-11-15 13:59:23,937 - train_batch_size: 128
+2025-11-15 13:59:23,937 - eval_batch_size: 128
+2025-11-15 13:59:23,937 - test_batch_size: 128
+2025-11-15 13:59:23,938 - num_pretrain_epochs: 100
+2025-11-15 13:59:23,938 - num_train_epochs: 100
+2025-11-15 13:59:23,938 - pretrain: [False]
+2025-11-15 13:59:23,938 - aligned_method: ctc
+2025-11-15 13:59:23,938 - need_aligned: False
+2025-11-15 13:59:23,938 - freeze_pretrain_bert_parameters: [True]
+2025-11-15 13:59:23,938 - freeze_train_bert_parameters: [True]
+2025-11-15 13:59:23,938 - pretrain_temperature: [0.2]
+2025-11-15 13:59:23,938 - train_temperature_sup: [1.4]
+2025-11-15 13:59:23,938 - train_temperature_unsup: [1]
+2025-11-15 13:59:23,938 - activation: tanh
+2025-11-15 13:59:23,938 - lr_pre: 2e-05
+2025-11-15 13:59:23,938 - lr: [0.0003]
+2025-11-15 13:59:23,938 - delta: [0.02]
+2025-11-15 13:59:23,938 - thres: [0.05]
+2025-11-15 13:59:23,938 - topk: [5]
+2025-11-15 13:59:23,938 - weight_decay: 0.01
+2025-11-15 13:59:23,938 - feat_dim: 768
+2025-11-15 13:59:23,938 - hidden_size: 768
+2025-11-15 13:59:23,938 - grad_clip: -1.0
+2025-11-15 13:59:23,938 - warmup_proportion: 0.1
+2025-11-15 13:59:23,938 - hidden_dropout_prob: 0.1
+2025-11-15 13:59:23,938 - weight: 1.0
+2025-11-15 13:59:23,938 - loss_mode: rdrop
+2025-11-15 13:59:23,938 - base_dim: 256
+2025-11-15 13:59:23,938 - nheads: 8
+2025-11-15 13:59:23,938 - attn_dropout: 0.1
+2025-11-15 13:59:23,938 - relu_dropout: 0.1
+2025-11-15 13:59:23,938 - embed_dropout: 0.1
+2025-11-15 13:59:23,938 - res_dropout: 0.0
+2025-11-15 13:59:23,938 - attn_mask: True
+2025-11-15 13:59:23,938 - encoder_layers_1: 1
+2025-11-15 13:59:23,938 - fusion_act: tanh
+2025-11-15 13:59:23,938 - umap_n_neighbors: 30
+2025-11-15 13:59:23,938 - umap_min_dist: 0.1
+2025-11-15 13:59:23,938 - umap_n_components: 32
+2025-11-15 13:59:23,938 - umap_metric: cosine
+2025-11-15 13:59:23,938 - pred_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0
+2025-11-15 13:59:23,938 - model_output_path: outputs/MIntRec/umc_umc_MIntRec_bert-base-uncased_0/models
+2025-11-15 13:59:23,938 - ============================== End Params ==============================
+2025-11-15 13:59:24,782 - Freeze all parameters but the last layer for efficiency
+2025-11-15 13:59:26,079 - Freeze all parameters but the last layer for efficiency
+2025-11-15 13:59:26,084 - Multimodal Intent Recognition begins...
+2025-11-15 13:59:26,084 - Training begins...
+2025-11-15 13:59:36,728 - Running baseline KMeans++ clustering without UMAP (warm-up epoch)...
+2025-11-15 13:59:37,601 - Epoch 0 | θ=0.050 | HQ selected=1779 | Confidence μ=0.070 σ=0.004 min=0.058 max=0.084
+2025-11-15 14:00:47,273 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:00:59,859 - Centroid dimension mismatch (old=256, new=32); falling back to k-means++ init.
+2025-11-15 14:01:00,031 - Epoch 1 | θ=0.070 | HQ selected=1712 | Confidence μ=0.083 σ=0.010 min=0.063 max=0.123
+2025-11-15 14:01:00,031 - ***** Epoch: 1 *****
+2025-11-15 14:01:00,031 - Supervised Training Loss: 0.393060
+2025-11-15 14:02:09,336 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:02:13,708 - Epoch 2 | θ=0.090 | HQ selected=649 | Confidence μ=0.094 σ=0.038 min=0.060 max=0.195
+2025-11-15 14:02:13,708 - ***** Epoch: 2 *****
+2025-11-15 14:02:13,708 - Supervised Training Loss: 0.453480
+2025-11-15 14:02:13,709 - Unsupervised Training Loss: 4.680510
+2025-11-15 14:03:22,735 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:03:27,072 - Epoch 3 | θ=0.110 | HQ selected=276 | Confidence μ=0.087 σ=0.020 min=0.066 max=0.135
+2025-11-15 14:03:27,072 - ***** Epoch: 3 *****
+2025-11-15 14:03:27,072 - Supervised Training Loss: 0.718980
+2025-11-15 14:03:27,072 - Unsupervised Training Loss: 5.291940
+2025-11-15 14:04:36,720 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:04:40,972 - Epoch 4 | θ=0.130 | HQ selected=193 | Confidence μ=0.088 σ=0.028 min=0.063 max=0.187
+2025-11-15 14:04:40,972 - ***** Epoch: 4 *****
+2025-11-15 14:04:40,972 - Supervised Training Loss: 0.671320
+2025-11-15 14:04:40,972 - Unsupervised Training Loss: 5.198460
+2025-11-15 14:05:49,446 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:05:53,903 - No samples met confidence threshold=0.1500. Activating fallback selection.
+2025-11-15 14:05:53,903 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:05:53,904 - Epoch 5 | θ=0.150 | HQ selected=20 | Confidence μ=0.086 σ=0.015 min=0.066 max=0.132
+2025-11-15 14:05:53,904 - ***** Epoch: 5 *****
+2025-11-15 14:05:53,904 - Supervised Training Loss: 0.883450
+2025-11-15 14:05:53,904 - Unsupervised Training Loss: 5.090760
+2025-11-15 14:07:03,053 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:07:07,908 - No samples met confidence threshold=0.1700. Activating fallback selection.
+2025-11-15 14:07:07,908 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:07:07,908 - Epoch 6 | θ=0.170 | HQ selected=20 | Confidence μ=0.086 σ=0.016 min=0.065 max=0.133
+2025-11-15 14:07:07,908 - ***** Epoch: 6 *****
+2025-11-15 14:07:07,909 - Supervised Training Loss: 0.296110
+2025-11-15 14:07:07,909 - Unsupervised Training Loss: 5.097860
+2025-11-15 14:08:17,060 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:08:21,293 - No samples met confidence threshold=0.1900. Activating fallback selection.
+2025-11-15 14:08:21,294 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:08:21,294 - Epoch 7 | θ=0.190 | HQ selected=20 | Confidence μ=0.084 σ=0.009 min=0.074 max=0.110
+2025-11-15 14:08:21,294 - ***** Epoch: 7 *****
+2025-11-15 14:08:21,294 - Supervised Training Loss: 0.286310
+2025-11-15 14:08:21,294 - Unsupervised Training Loss: 5.074520
+2025-11-15 14:09:30,908 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:09:38,871 - No samples met confidence threshold=0.2100. Activating fallback selection.
+2025-11-15 14:09:38,872 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:09:38,872 - Epoch 8 | θ=0.210 | HQ selected=20 | Confidence μ=0.085 σ=0.014 min=0.068 max=0.127
+2025-11-15 14:09:38,872 - ***** Epoch: 8 *****
+2025-11-15 14:09:38,872 - Supervised Training Loss: 0.301750
+2025-11-15 14:09:38,872 - Unsupervised Training Loss: 5.066870
+2025-11-15 14:10:48,344 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:10:52,633 - No samples met confidence threshold=0.2300. Activating fallback selection.
+2025-11-15 14:10:52,634 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:10:52,635 - Epoch 9 | θ=0.230 | HQ selected=20 | Confidence μ=0.085 σ=0.013 min=0.069 max=0.125
+2025-11-15 14:10:52,635 - ***** Epoch: 9 *****
+2025-11-15 14:10:52,636 - Supervised Training Loss: 0.297830
+2025-11-15 14:10:52,636 - Unsupervised Training Loss: 5.062190
+2025-11-15 14:12:01,039 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:12:05,338 - No samples met confidence threshold=0.2500. Activating fallback selection.
+2025-11-15 14:12:05,339 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:12:05,339 - Epoch 10 | θ=0.250 | HQ selected=20 | Confidence μ=0.085 σ=0.013 min=0.072 max=0.120
+2025-11-15 14:12:05,339 - ***** Epoch: 10 *****
+2025-11-15 14:12:05,339 - Supervised Training Loss: 0.293660
+2025-11-15 14:12:05,339 - Unsupervised Training Loss: 5.054200
+2025-11-15 14:13:14,404 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:13:18,648 - No samples met confidence threshold=0.2700. Activating fallback selection.
+2025-11-15 14:13:18,649 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:13:18,649 - Epoch 11 | θ=0.270 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.072 max=0.110
+2025-11-15 14:13:18,649 - ***** Epoch: 11 *****
+2025-11-15 14:13:18,649 - Supervised Training Loss: 0.292160
+2025-11-15 14:13:18,649 - Unsupervised Training Loss: 5.050700
+2025-11-15 14:14:27,549 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:14:32,360 - No samples met confidence threshold=0.2900. Activating fallback selection.
+2025-11-15 14:14:32,361 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:14:32,361 - Epoch 12 | θ=0.290 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.071 max=0.108
+2025-11-15 14:14:32,361 - ***** Epoch: 12 *****
+2025-11-15 14:14:32,361 - Supervised Training Loss: 0.294750
+2025-11-15 14:14:32,361 - Unsupervised Training Loss: 5.047330
+2025-11-15 14:15:41,514 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:15:45,784 - No samples met confidence threshold=0.3100. Activating fallback selection.
+2025-11-15 14:15:45,784 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:15:45,785 - Epoch 13 | θ=0.310 | HQ selected=20 | Confidence μ=0.084 σ=0.008 min=0.073 max=0.105
+2025-11-15 14:15:45,785 - ***** Epoch: 13 *****
+2025-11-15 14:15:45,785 - Supervised Training Loss: 0.290030
+2025-11-15 14:15:45,785 - Unsupervised Training Loss: 5.042850
+2025-11-15 14:16:55,269 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:16:59,600 - No samples met confidence threshold=0.3300. Activating fallback selection.
+2025-11-15 14:16:59,601 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:16:59,601 - Epoch 14 | θ=0.330 | HQ selected=20 | Confidence μ=0.084 σ=0.007 min=0.071 max=0.102
+2025-11-15 14:16:59,601 - ***** Epoch: 14 *****
+2025-11-15 14:16:59,601 - Supervised Training Loss: 0.289860
+2025-11-15 14:16:59,601 - Unsupervised Training Loss: 5.041490
+2025-11-15 14:18:07,699 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:18:14,561 - No samples met confidence threshold=0.3500. Activating fallback selection.
+2025-11-15 14:18:14,562 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:18:14,562 - Epoch 15 | θ=0.350 | HQ selected=20 | Confidence μ=0.085 σ=0.008 min=0.072 max=0.104
+2025-11-15 14:18:14,562 - ***** Epoch: 15 *****
+2025-11-15 14:18:14,563 - Supervised Training Loss: 0.297020
+2025-11-15 14:18:14,563 - Unsupervised Training Loss: 5.037740
+2025-11-15 14:19:23,234 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:19:27,775 - No samples met confidence threshold=0.3700. Activating fallback selection.
+2025-11-15 14:19:27,776 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:19:27,776 - Epoch 16 | θ=0.370 | HQ selected=20 | Confidence μ=0.085 σ=0.009 min=0.071 max=0.104
+2025-11-15 14:19:27,776 - ***** Epoch: 16 *****
+2025-11-15 14:19:27,776 - Supervised Training Loss: 0.294850
+2025-11-15 14:19:27,776 - Unsupervised Training Loss: 5.036030
+2025-11-15 14:20:37,191 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:20:41,400 - No samples met confidence threshold=0.3900. Activating fallback selection.
+2025-11-15 14:20:41,401 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:20:41,401 - Epoch 17 | θ=0.390 | HQ selected=20 | Confidence μ=0.085 σ=0.009 min=0.068 max=0.102
+2025-11-15 14:20:41,401 - ***** Epoch: 17 *****
+2025-11-15 14:20:41,401 - Supervised Training Loss: 0.296620
+2025-11-15 14:20:41,401 - Unsupervised Training Loss: 5.034290
+2025-11-15 14:21:50,540 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:21:57,500 - No samples met confidence threshold=0.4100. Activating fallback selection.
+2025-11-15 14:21:57,502 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:21:57,502 - Epoch 18 | θ=0.410 | HQ selected=20 | Confidence μ=0.085 σ=0.009 min=0.067 max=0.103
+2025-11-15 14:21:57,503 - ***** Epoch: 18 *****
+2025-11-15 14:21:57,503 - Supervised Training Loss: 0.283090
+2025-11-15 14:21:57,503 - Unsupervised Training Loss: 5.030620
+2025-11-15 14:23:06,093 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:23:14,607 - No samples met confidence threshold=0.4300. Activating fallback selection.
+2025-11-15 14:23:14,608 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:23:14,608 - Epoch 19 | θ=0.430 | HQ selected=20 | Confidence μ=0.086 σ=0.014 min=0.065 max=0.112
+2025-11-15 14:23:14,608 - ***** Epoch: 19 *****
+2025-11-15 14:23:14,608 - Supervised Training Loss: 0.280500
+2025-11-15 14:23:14,608 - Unsupervised Training Loss: 5.031830
+2025-11-15 14:24:24,294 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:24:31,152 - No samples met confidence threshold=0.4500. Activating fallback selection.
+2025-11-15 14:24:31,153 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:24:31,153 - Epoch 20 | θ=0.450 | HQ selected=20 | Confidence μ=0.085 σ=0.008 min=0.071 max=0.104
+2025-11-15 14:24:31,153 - ***** Epoch: 20 *****
+2025-11-15 14:24:31,153 - Supervised Training Loss: 0.271570
+2025-11-15 14:24:31,153 - Unsupervised Training Loss: 5.029620
+2025-11-15 14:25:40,310 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:25:44,614 - No samples met confidence threshold=0.4700. Activating fallback selection.
+2025-11-15 14:25:44,614 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:25:44,614 - Epoch 21 | θ=0.470 | HQ selected=20 | Confidence μ=0.085 σ=0.006 min=0.072 max=0.096
+2025-11-15 14:25:44,614 - ***** Epoch: 21 *****
+2025-11-15 14:25:44,614 - Supervised Training Loss: 0.281560
+2025-11-15 14:25:44,614 - Unsupervised Training Loss: 5.028940
+2025-11-15 14:26:51,902 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:26:56,134 - No samples met confidence threshold=0.4900. Activating fallback selection.
+2025-11-15 14:26:56,135 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:26:56,135 - Epoch 22 | θ=0.490 | HQ selected=20 | Confidence μ=0.085 σ=0.008 min=0.073 max=0.099
+2025-11-15 14:26:56,135 - ***** Epoch: 22 *****
+2025-11-15 14:26:56,135 - Supervised Training Loss: 0.289430
+2025-11-15 14:26:56,135 - Unsupervised Training Loss: 5.023640
+2025-11-15 14:28:04,511 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:28:08,977 - No samples met confidence threshold=0.5100. Activating fallback selection.
+2025-11-15 14:28:08,978 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:28:08,978 - Epoch 23 | θ=0.510 | HQ selected=20 | Confidence μ=0.086 σ=0.013 min=0.067 max=0.117
+2025-11-15 14:28:08,978 - ***** Epoch: 23 *****
+2025-11-15 14:28:08,978 - Supervised Training Loss: 0.293210
+2025-11-15 14:28:08,978 - Unsupervised Training Loss: 5.025870
+2025-11-15 14:29:17,919 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:29:24,863 - No samples met confidence threshold=0.5300. Activating fallback selection.
+2025-11-15 14:29:24,864 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:29:24,864 - Epoch 24 | θ=0.530 | HQ selected=20 | Confidence μ=0.086 σ=0.012 min=0.068 max=0.109
+2025-11-15 14:29:24,864 - ***** Epoch: 24 *****
+2025-11-15 14:29:24,864 - Supervised Training Loss: 0.280810
+2025-11-15 14:29:24,864 - Unsupervised Training Loss: 5.020230
+2025-11-15 14:30:33,677 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:30:39,259 - No samples met confidence threshold=0.5500. Activating fallback selection.
+2025-11-15 14:30:39,260 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:30:39,260 - Epoch 25 | θ=0.550 | HQ selected=20 | Confidence μ=0.085 σ=0.011 min=0.071 max=0.108
+2025-11-15 14:30:39,260 - ***** Epoch: 25 *****
+2025-11-15 14:30:39,260 - Supervised Training Loss: 0.285240
+2025-11-15 14:30:39,260 - Unsupervised Training Loss: 5.022320
+2025-11-15 14:31:47,872 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:31:52,154 - No samples met confidence threshold=0.5700. Activating fallback selection.
+2025-11-15 14:31:52,155 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:31:52,155 - Epoch 26 | θ=0.570 | HQ selected=20 | Confidence μ=0.086 σ=0.013 min=0.071 max=0.123
+2025-11-15 14:31:52,155 - ***** Epoch: 26 *****
+2025-11-15 14:31:52,155 - Supervised Training Loss: 0.290340
+2025-11-15 14:31:52,155 - Unsupervised Training Loss: 5.020610
+2025-11-15 14:32:59,482 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:33:05,896 - No samples met confidence threshold=0.5900. Activating fallback selection.
+2025-11-15 14:33:05,898 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:33:05,898 - Epoch 27 | θ=0.590 | HQ selected=20 | Confidence μ=0.087 σ=0.018 min=0.064 max=0.120
+2025-11-15 14:33:05,898 - ***** Epoch: 27 *****
+2025-11-15 14:33:05,898 - Supervised Training Loss: 0.291230
+2025-11-15 14:33:05,898 - Unsupervised Training Loss: 5.019930
+2025-11-15 14:34:14,017 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:34:18,346 - No samples met confidence threshold=0.6100. Activating fallback selection.
+2025-11-15 14:34:18,346 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:34:18,347 - Epoch 28 | θ=0.610 | HQ selected=20 | Confidence μ=0.087 σ=0.016 min=0.064 max=0.116
+2025-11-15 14:34:18,347 - ***** Epoch: 28 *****
+2025-11-15 14:34:18,347 - Supervised Training Loss: 0.273590
+2025-11-15 14:34:18,347 - Unsupervised Training Loss: 5.017290
+2025-11-15 14:35:27,697 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:35:32,016 - No samples met confidence threshold=0.6300. Activating fallback selection.
+2025-11-15 14:35:32,016 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:35:32,017 - Epoch 29 | θ=0.630 | HQ selected=20 | Confidence μ=0.086 σ=0.012 min=0.071 max=0.119
+2025-11-15 14:35:32,017 - ***** Epoch: 29 *****
+2025-11-15 14:35:32,017 - Supervised Training Loss: 0.272750
+2025-11-15 14:35:32,017 - Unsupervised Training Loss: 5.019090
+2025-11-15 14:36:33,969 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:36:38,438 - No samples met confidence threshold=0.6500. Activating fallback selection.
+2025-11-15 14:36:38,438 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:36:38,438 - Epoch 30 | θ=0.650 | HQ selected=20 | Confidence μ=0.086 σ=0.013 min=0.069 max=0.119
+2025-11-15 14:36:38,438 - ***** Epoch: 30 *****
+2025-11-15 14:36:38,438 - Supervised Training Loss: 0.291720
+2025-11-15 14:36:38,438 - Unsupervised Training Loss: 5.021610
+2025-11-15 14:36:59,840 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:37:07,404 - No samples met confidence threshold=0.6700. Activating fallback selection.
+2025-11-15 14:37:07,404 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:37:07,405 - Epoch 31 | θ=0.670 | HQ selected=20 | Confidence μ=0.086 σ=0.013 min=0.070 max=0.117
+2025-11-15 14:37:07,405 - ***** Epoch: 31 *****
+2025-11-15 14:37:07,405 - Supervised Training Loss: 0.289100
+2025-11-15 14:37:07,405 - Unsupervised Training Loss: 5.019730
+2025-11-15 14:37:27,654 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:37:34,565 - No samples met confidence threshold=0.6900. Activating fallback selection.
+2025-11-15 14:37:34,566 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:37:34,566 - Epoch 32 | θ=0.690 | HQ selected=20 | Confidence μ=0.086 σ=0.014 min=0.071 max=0.118
+2025-11-15 14:37:34,566 - ***** Epoch: 32 *****
+2025-11-15 14:37:34,566 - Supervised Training Loss: 0.288800
+2025-11-15 14:37:34,566 - Unsupervised Training Loss: 5.019430
+2025-11-15 14:37:54,773 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:38:01,672 - No samples met confidence threshold=0.7100. Activating fallback selection.
+2025-11-15 14:38:01,674 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:38:01,674 - Epoch 33 | θ=0.710 | HQ selected=20 | Confidence μ=0.086 σ=0.015 min=0.068 max=0.122
+2025-11-15 14:38:01,674 - ***** Epoch: 33 *****
+2025-11-15 14:38:01,675 - Supervised Training Loss: 0.290630
+2025-11-15 14:38:01,675 - Unsupervised Training Loss: 5.017700
+2025-11-15 14:38:21,272 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:38:28,559 - No samples met confidence threshold=0.7300. Activating fallback selection.
+2025-11-15 14:38:28,559 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:38:28,559 - Epoch 34 | θ=0.730 | HQ selected=20 | Confidence μ=0.086 σ=0.015 min=0.066 max=0.119
+2025-11-15 14:38:28,559 - ***** Epoch: 34 *****
+2025-11-15 14:38:28,560 - Supervised Training Loss: 0.277140
+2025-11-15 14:38:28,560 - Unsupervised Training Loss: 5.017390
+2025-11-15 14:38:48,558 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:38:55,507 - No samples met confidence threshold=0.7500. Activating fallback selection.
+2025-11-15 14:38:55,507 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:38:55,508 - Epoch 35 | θ=0.750 | HQ selected=20 | Confidence μ=0.085 σ=0.012 min=0.067 max=0.114
+2025-11-15 14:38:55,508 - ***** Epoch: 35 *****
+2025-11-15 14:38:55,508 - Supervised Training Loss: 0.276630
+2025-11-15 14:38:55,508 - Unsupervised Training Loss: 5.019350
+2025-11-15 14:39:21,341 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:39:28,217 - No samples met confidence threshold=0.7700. Activating fallback selection.
+2025-11-15 14:39:28,218 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:39:28,219 - Epoch 36 | θ=0.770 | HQ selected=20 | Confidence μ=0.085 σ=0.007 min=0.074 max=0.105
+2025-11-15 14:39:28,219 - ***** Epoch: 36 *****
+2025-11-15 14:39:28,219 - Supervised Training Loss: 0.276670
+2025-11-15 14:39:28,219 - Unsupervised Training Loss: 5.018770
+2025-11-15 14:39:48,017 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:39:54,973 - No samples met confidence threshold=0.7900. Activating fallback selection.
+2025-11-15 14:39:54,974 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:39:54,974 - Epoch 37 | θ=0.790 | HQ selected=20 | Confidence μ=0.085 σ=0.005 min=0.077 max=0.096
+2025-11-15 14:39:54,975 - ***** Epoch: 37 *****
+2025-11-15 14:39:54,975 - Supervised Training Loss: 0.289500
+2025-11-15 14:39:54,975 - Unsupervised Training Loss: 5.016440
+2025-11-15 14:40:16,819 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:40:24,496 - No samples met confidence threshold=0.8100. Activating fallback selection.
+2025-11-15 14:40:24,496 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:40:24,497 - Epoch 38 | θ=0.810 | HQ selected=20 | Confidence μ=0.085 σ=0.005 min=0.076 max=0.102
+2025-11-15 14:40:24,497 - ***** Epoch: 38 *****
+2025-11-15 14:40:24,497 - Supervised Training Loss: 0.292600
+2025-11-15 14:40:24,497 - Unsupervised Training Loss: 5.016620
+2025-11-15 14:41:33,046 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:41:37,257 - No samples met confidence threshold=0.8300. Activating fallback selection.
+2025-11-15 14:41:37,258 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:41:37,258 - Epoch 39 | θ=0.830 | HQ selected=20 | Confidence μ=0.086 σ=0.014 min=0.065 max=0.122
+2025-11-15 14:41:37,258 - ***** Epoch: 39 *****
+2025-11-15 14:41:37,258 - Supervised Training Loss: 0.294850
+2025-11-15 14:41:37,258 - Unsupervised Training Loss: 5.015980
+2025-11-15 14:42:46,014 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:42:52,994 - No samples met confidence threshold=0.8500. Activating fallback selection.
+2025-11-15 14:42:52,994 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:42:52,995 - Epoch 40 | θ=0.850 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.073 max=0.114
+2025-11-15 14:42:52,995 - ***** Epoch: 40 *****
+2025-11-15 14:42:52,995 - Supervised Training Loss: 0.276340
+2025-11-15 14:42:52,995 - Unsupervised Training Loss: 5.017840
+2025-11-15 14:44:02,051 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:44:06,226 - No samples met confidence threshold=0.8700. Activating fallback selection.
+2025-11-15 14:44:06,227 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:44:06,227 - Epoch 41 | θ=0.870 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.073 max=0.118
+2025-11-15 14:44:06,227 - ***** Epoch: 41 *****
+2025-11-15 14:44:06,227 - Supervised Training Loss: 0.287870
+2025-11-15 14:44:06,227 - Unsupervised Training Loss: 5.015940
+2025-11-15 14:45:15,178 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:45:22,139 - No samples met confidence threshold=0.8900. Activating fallback selection.
+2025-11-15 14:45:22,140 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:45:22,140 - Epoch 42 | θ=0.890 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.072 max=0.113
+2025-11-15 14:45:22,140 - ***** Epoch: 42 *****
+2025-11-15 14:45:22,140 - Supervised Training Loss: 0.291630
+2025-11-15 14:45:22,140 - Unsupervised Training Loss: 5.015750
+2025-11-15 14:46:29,437 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:46:33,654 - No samples met confidence threshold=0.9100. Activating fallback selection.
+2025-11-15 14:46:33,655 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:46:33,655 - Epoch 43 | θ=0.910 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.072 max=0.113
+2025-11-15 14:46:33,655 - ***** Epoch: 43 *****
+2025-11-15 14:46:33,655 - Supervised Training Loss: 0.292850
+2025-11-15 14:46:33,655 - Unsupervised Training Loss: 5.015660
+2025-11-15 14:47:42,476 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:47:46,782 - No samples met confidence threshold=0.9300. Activating fallback selection.
+2025-11-15 14:47:46,782 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:47:46,783 - Epoch 44 | θ=0.930 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.072 max=0.113
+2025-11-15 14:47:46,783 - ***** Epoch: 44 *****
+2025-11-15 14:47:46,783 - Supervised Training Loss: 0.292490
+2025-11-15 14:47:46,783 - Unsupervised Training Loss: 5.016500
+2025-11-15 14:48:55,482 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:49:02,404 - No samples met confidence threshold=0.9500. Activating fallback selection.
+2025-11-15 14:49:02,404 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:49:02,404 - Epoch 45 | θ=0.950 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.072 max=0.113
+2025-11-15 14:49:02,404 - ***** Epoch: 45 *****
+2025-11-15 14:49:02,405 - Supervised Training Loss: 0.292330
+2025-11-15 14:49:02,405 - Unsupervised Training Loss: 5.017670
+2025-11-15 14:50:11,744 - Running UMAP → KMeans++ clustering...
+2025-11-15 14:50:16,122 - No samples met confidence threshold=0.9700. Activating fallback selection.
+2025-11-15 14:50:16,122 - Fallback selected 20 samples (cluster representatives).
+2025-11-15 14:50:16,123 - Epoch 46 | θ=0.970 | HQ selected=20 | Confidence μ=0.085 σ=0.010 min=0.072 max=0.113
+2025-11-15 14:50:16,123 - ***** Epoch: 46 *****
+2025-11-15 14:50:16,123 - Supervised Training Loss: 0.292640
+2025-11-15 14:50:16,123 - Unsupervised Training Loss: 5.015580
+2025-11-15 14:51:16,529 - Training is finished...
+2025-11-15 14:51:16,529 - Testing begins...
+2025-11-15 14:51:20,846 - ***** Test results *****
+2025-11-15 14:51:20,846 -   ACC = 32.58
+2025-11-15 14:51:20,846 -   ARI = 14.82
+2025-11-15 14:51:20,846 -   NMI = 39.12
+2025-11-15 14:51:20,846 -   fmi = 20.03
+2025-11-15 14:51:20,846 - Testing is finished...
+2025-11-15 14:51:20,846 - Multimodal intent recognition is finished...
+2025-11-15 14:51:20,846 - Results are saved in results/results_umc.csv

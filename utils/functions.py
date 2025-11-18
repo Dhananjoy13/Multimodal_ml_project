@@ -1,5 +1,6 @@
 
 import os
+import fcntl
 import torch
 import numpy as np
 import pandas as pd
@@ -107,6 +108,7 @@ def save_results(args, test_results, debug_args = None):
 
         del test_results['y_true']
 
+    # Ensure results directory exists
     if not os.path.exists(args.results_path):
         os.makedirs(args.results_path)
 
@@ -122,18 +124,35 @@ def save_results(args, test_results, debug_args = None):
     keys = list(results.keys())
     values = list(results.values())
     
-    results_path = os.path.join(args.results_path, args.results_file_name)
-    
-    if not os.path.exists(results_path) or os.path.getsize(results_path) == 0:
-        ori = []
-        ori.append(values)
-        df1 = pd.DataFrame(ori,columns = keys)
-        df1.to_csv(results_path,index=False)
+    # Pick a dataset-specific default file name when the generic name is used
+    user_results_file = getattr(args, 'results_file_name', None)
+    if not user_results_file or user_results_file.lower() == 'results.csv':
+        results_file_name = f"results_{args.dataset}.csv"
     else:
-        df1 = pd.read_csv(results_path)
-        new = pd.DataFrame(results,index=[1])
-        df1 = df1.append(new,ignore_index=True)
-        df1.to_csv(results_path,index=False)
-    data_diagram = pd.read_csv(results_path)
-    
+        results_file_name = user_results_file
+
+    results_path_file = os.path.join(args.results_path, results_file_name)
+    lock_file = results_path_file + '.lock'
+
+    # Use a simple file lock to avoid concurrent write races
+    with open(lock_file, 'w') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try:
+            if not os.path.exists(results_path_file) or os.path.getsize(results_path_file) == 0:
+                ori = [values]
+                df1 = pd.DataFrame(ori, columns=keys)
+                df1.to_csv(results_path_file, index=False)
+            else:
+                df1 = pd.read_csv(results_path_file)
+                new = pd.DataFrame(results, index=[1])
+                df1 = pd.concat([df1, new], ignore_index=True)
+                df1.to_csv(results_path_file, index=False)
+        finally:
+            fcntl.flock(lf, fcntl.LOCK_UN)
+
+    # Read back and print a compact confirmation
+    data_diagram = pd.read_csv(results_path_file)
+    abs_path = os.path.abspath(results_path_file)
+    logger = logging.getLogger(args.logger_name)
+    logger.info("Results saved to %s", abs_path)
     print('test_results', data_diagram)

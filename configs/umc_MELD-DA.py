@@ -32,16 +32,26 @@ class Param():
                 'pretrain': [True],
                 'aligned_method': 'ctc',
                 'need_aligned': False,
+                # Explicit feature dims for MELD-DA
+                # NOTE: Adjusted video_feat_dim from 256 -> 1024 to match actual swin_feats.pkl tensor shape
+                #       Runtime error: mat1 and mat2 shapes cannot be multiplied (32000x1024 and 256x256)
+                #       indicates incoming per-frame video feature dim = 1024, while Linear expected 256.
+                'text_feat_dim': 768,
+                'video_feat_dim': 1024,
+                'audio_feat_dim': 768,
                 'freeze_pretrain_bert_parameters': True,
                 'freeze_train_bert_parameters': True,
                 'pretrain_temperature': [0.2],
-                'train_temperature_sup': [20],
-                'train_temperature_unsup': [20],
+                # Temperature divides logits in SupCon; very large values flatten signals
+                # Use values aligned with MIntRec for stability
+                'train_temperature_sup': [1.4],
+                'train_temperature_unsup': [1.0],
                 'activation': 'tanh',
                 'lr_pre': [2e-5],
                 'lr': [2e-4],
-                'delta': [0.05],
-                'thres': [0.1],
+                # Confidence threshold schedule (softened)
+                'delta': [0.02],
+                'thres': [0.05],
                 'topk': [5],
                 'weight_decay': 0.01,
                 'feat_dim': 768,
@@ -60,6 +70,17 @@ class Param():
                 'attn_mask': True,
                 'encoder_layers_1': 1,
                 'fusion_act': 'tanh',
+                # UMAP hyperparameters for clustering dimensionality reduction
+                'umap_n_neighbors': 50,
+                'umap_min_dist': 0.1,
+                'umap_n_components': 32,
+                'umap_metric': 'cosine',
+                # Confidence control
+                'max_conf_threshold': 0.2,
+                'hq_min_ratio': 0.10,
+                'hq_min_abs': 100,
+                # Align test clustering with train
+                'use_umap_in_test': True,
             }
         else:
             print('Not Supported Multimodal Method')
